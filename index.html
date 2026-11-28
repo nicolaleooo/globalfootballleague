@@ -454,10 +454,6 @@ em.mut{font-style:normal}
 .sgd{display:inline-block}
 .mmin{position:relative;text-align:center;font-size:12px;height:22px;line-height:22px}
 .mmin .mmv{display:block}
-.mgt{position:absolute;left:0;right:0;top:0;opacity:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:14px;color:#0a7d3b}
-.mgt{padding:0 30px}
-.mgt .lg{position:absolute;top:2px;line-height:0}.mgt .lg.h{left:6px}.mgt .lg.a{right:6px}.mgt .lg img{width:18px;height:18px}
-.mgt i{font-style:normal;font-weight:400;font-size:12px;color:#666}
 .mh .dg{display:inline-block;position:relative;clip-path:inset(0)}
 .mh .dg .n{display:inline-block}
 .mh .dg .o{position:absolute;left:0;right:0;top:0;text-align:center;opacity:0}
@@ -469,16 +465,14 @@ em.mut{font-style:normal}
 .mh.gl .dg .n{animation:gron 1.6s cubic-bezier(.2,1.2,.3,1) var(--gd,0s)}
 .mh.gl .mhs.gs img{animation:gcb 1.6s ease-out var(--gd,0s)}
 .mh.gl .mhs.gs .pn{animation:gnm 1.6s ease-out var(--gd,0s)}
-.mh.gl .mmv{animation:gmv 1.6s linear var(--gd,0s)}
-.mh.gl .mgt{animation:ggt 1.6s ease-out var(--gd,0s)}
+.mh.gl .mmv{animation:gmv 2.45s linear var(--gd,0s)}
 @keyframes gtint{0%{opacity:0}8%{opacity:1}30%{opacity:.75}85%,100%{opacity:0}}
 @keyframes groo{0%{transform:none;opacity:1}22%,100%{transform:translateY(110%);opacity:0}}
 @keyframes gron{0%{transform:translateY(-110%);opacity:0}22%,100%{transform:none;opacity:1}}
 @keyframes gcb{0%{transform:none}10%{transform:scale(1.25)}22%,100%{transform:none}}
 @keyframes gnm{0%{color:inherit}8%,70%{color:#0a7d3b}100%{color:inherit}}
 @keyframes gmv{0%{opacity:1}2%,92%{opacity:0}100%{opacity:1}}
-@keyframes ggt{0%,2%{opacity:0;transform:translateY(5px)}10%,88%{opacity:1;transform:none}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.mh.gl .mtint,.mh.gl .dg .o,.mh.gl .dg .n,.mh.gl .mhs.gs img,.mh.gl .mhs.gs .pn,.mh.gl .mmv,.mh.gl .mgt{animation:none}.mh.gl .mgt{opacity:1}.mh.gl .mmv{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mh.gl .mtint,.mh.gl .dg .o,.mh.gl .dg .n,.mh.gl .mhs.gs img,.mh.gl .mhs.gs .pn,.mh.gl .mmv{animation:none}.mh.gl .mmv{opacity:0}}
 
 .cta .bl{display:inline-block;transform-origin:50% 100%;animation:ballbounce 1.1s ease-in-out infinite}
 @keyframes ballbounce{0%,100%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.14,.82)}40%{transform:translateY(-9px) scale(.96,1.04)}70%{transform:translateY(0) scale(1,1)}}
@@ -849,7 +843,6 @@ html.th:not(.inm) #modal .box .fmr .on .pt rect{fill:#e8f0fd}
 .mmin{height:auto;min-height:22px;line-height:1.1}
 .mmin .mmn{display:block;font-size:40px;font-weight:900;color:#0f1b3d;line-height:1}
 .mmin .mml{display:block;font-size:12px;font-weight:600;color:#666;margin-top:2px}
-.mmin .mgt{top:14px}
 
 /* v163: etichetta TATTICHE accanto al minutaggio */
 .mmin .tpr{display:flex;justify-content:center;align-items:center;gap:8px}
@@ -1089,6 +1082,150 @@ html.th:not(.inm) #modal .box .btn.r{background:#b91c1c!important;color:#fff!imp
 
 .midst{position:fixed;top:62px;left:0;right:0;z-index:40;margin:0;border-radius:0;padding:7px max(14px,calc((100vw - 520px)/2 + 14px))}
 .midsp{height:32px}
+
+/* v1.1.6: striscia gol (entrata laterale) */
+.gk{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:3;font-style:normal;line-height:1;--b1:#111;--b2:#fff;--b3:#fb090b;--sk:-10deg;--in:-115%;--ov:2.5%;--dx:1;--cl:inset(0 100% 0 0)}
+.gk.a{--b1:#9aa0a6;--b3:#111;--sk:10deg;--in:115%;--ov:-2.5%;--dx:-1}
+.gk i{font-style:normal}
+.gk-b{position:absolute;left:0;right:0;display:block;transform:translateX(var(--in)) skewX(var(--sk));will-change:transform}
+.gk-b1{top:6px;bottom:-6px;background:var(--b1);opacity:.95;animation:gkin .35s cubic-bezier(.16,1.1,.3,1) calc(0s + var(--gd,0s)) both,gkout .3s cubic-bezier(.6,0,.9,.5) calc(2.1s + var(--gd,0s)) forwards}
+.gk-b2{top:3px;bottom:-3px;background:var(--b2);box-shadow:0 2px 8px rgba(0,0,0,.18);animation:gkin .35s cubic-bezier(.16,1.1,.3,1) calc(.05s + var(--gd,0s)) both,gkout .3s cubic-bezier(.6,0,.9,.5) calc(2.05s + var(--gd,0s)) forwards}
+.gk-b3{top:0;bottom:0;background:var(--b3);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);animation:gkin .35s cubic-bezier(.16,1.1,.3,1) calc(.1s + var(--gd,0s)) both,gkout .3s cubic-bezier(.6,0,.9,.5) calc(2s + var(--gd,0s)) forwards}
+@keyframes gkin{0%{transform:translateX(var(--in)) skewX(var(--sk))}70%{transform:translateX(var(--ov)) skewX(var(--sk))}100%{transform:translateX(0) skewX(var(--sk))}}
+@keyframes gkout{from{transform:translateX(0) skewX(var(--sk))}to{transform:translateX(calc(var(--in) * -1)) skewX(var(--sk))}}
+.gk-bg{position:absolute;top:0;bottom:0;left:0;width:92px;background:#fff;animation:gkfade .2s ease-out calc(.15s + var(--gd,0s)) both}
+.gk.a .gk-bg{left:auto;right:0}
+@keyframes gkfade{from{opacity:0}to{opacity:1}}
+.gk-c{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 18px 0 0;color:#fff;transform:skewX(calc(var(--sk) * -1))}
+.gk.a .gk-c{flex-direction:row-reverse;text-align:right;padding:0 0 0 18px}
+.gk-tab{position:relative;flex:none;width:92px;align-self:stretch;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--b3);padding-left:12px}
+.gk.a .gk-tab{padding-left:0;padding-right:12px}
+.gk-g{display:block;font-weight:900;font-size:26px;letter-spacing:.03em;font-style:italic;animation:gkgin .45s cubic-bezier(.2,1.25,.3,1) calc(.35s + var(--gd,0s)) both}
+.gk-m{display:block;font-weight:900;font-size:14px;color:#fff;background:var(--b3);border-radius:999px;padding:3px 11px;line-height:1.1;box-shadow:0 2px 5px rgba(0,0,0,.25);animation:gkmin .45s cubic-bezier(.2,1.25,.3,1) calc(.55s + var(--gd,0s)) both}
+@keyframes gkgin{from{transform:translateX(calc(var(--dx) * -130px))}to{transform:none}}
+@keyframes gkmin{from{transform:translateX(calc(var(--dx) * 130px))}to{transform:none}}
+.gk-k{flex:none;width:68px;height:56px;animation:gkpop .5s cubic-bezier(.2,1.5,.3,1) calc(.25s + var(--gd,0s)) both}
+.gk-k img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.gk-k.c{display:grid;place-items:center}.gk-k.c img{width:46px;height:46px}
+@keyframes gkpop{0%{transform:scale(0) rotate(-200deg)}100%{transform:none}}
+.gk-x{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.gk.a .gk-x{align-items:flex-end}
+.gk-n{display:block;font-weight:900;font-size:22px;line-height:1.05;white-space:nowrap;animation:gkrev .35s cubic-bezier(.3,.8,.3,1) calc(.6s + var(--gd,0s)) both}
+@keyframes gkrev{from{clip-path:var(--cl)}to{clip-path:inset(0)}}
+.gk-a{display:block;font-size:12.5px;font-weight:400;line-height:1.25;margin-top:2px;white-space:nowrap;animation:gkl2 .3s ease-out calc(.8s + var(--gd,0s)) both}
+@keyframes gkl2{from{opacity:0;transform:translateX(calc(var(--in) * .08))}to{opacity:.95;transform:none}}
+.gk-sh{position:absolute;top:0;bottom:0;width:70px;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-120px) skewX(-20deg);opacity:0;animation:gksh .6s ease-in-out calc(1s + var(--gd,0s)) both}
+.gk.a .gk-sh{left:auto;right:0;animation-name:gkshA}
+@keyframes gksh{0%{opacity:1;transform:translateX(-120px) skewX(-20deg)}100%{opacity:1;transform:translateX(520px) skewX(-20deg)}}
+@keyframes gkshA{0%{opacity:1;transform:translateX(120px) skewX(20deg)}100%{opacity:1;transform:translateX(-520px) skewX(20deg)}}
+.gk-t{position:absolute;left:0;right:0;top:calc(100% + 3px);height:21px;z-index:0;background:#111;border-top:2px solid #fff;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;overflow:hidden;padding:0 22px 0 112px;white-space:nowrap;transform:translateY(-110%) skewX(var(--sk));animation:gktin .25s ease-out calc(.75s + var(--gd,0s)) both,gktout .25s ease-in calc(2.1s + var(--gd,0s)) forwards}
+.gk.a .gk-t{padding:0 112px 0 22px;justify-content:flex-end}
+@keyframes gktin{from{transform:translateY(-110%) skewX(var(--sk))}to{transform:translateY(0) skewX(var(--sk))}}
+@keyframes gktout{from{transform:translateY(0) skewX(var(--sk))}to{transform:translateY(-110%) skewX(var(--sk))}}
+.gk-tk{display:inline-flex;align-items:center;white-space:nowrap;--cr:320%;animation:gkcr .6s cubic-bezier(.1,.75,.2,1) calc(.9s + var(--gd,0s)) both}
+.gk.a .gk-tk{--cr:-320%}
+@keyframes gkcr{from{transform:translateX(var(--cr))}to{transform:none}}
+.gk-num{display:inline-flex;transform-origin:50% 60%;animation:gknf .5s ease-out calc(1.55s + var(--gd,0s)) both}
+@keyframes gknf{0%{text-shadow:0 0 0 #ffd34d}30%{text-shadow:0 0 10px #ffd34d,0 0 18px #ffd34d;transform:scale(1.25)}100%{text-shadow:none;transform:none}}
+.gk-rl{display:inline-block;height:1.3em;line-height:1.3em;overflow:hidden;vertical-align:top;color:#ffd34d}
+.gk-rs{display:block;animation:gkrs .4s cubic-bezier(.2,.9,.3,1.08) calc(1.55s + var(--gd,0s)) both}
+.gk-rs i{display:block;height:1.3em}
+@keyframes gkrs{from{transform:translateY(0)}to{transform:translateY(-1.3em)}}
+@media (max-width:360px){.gk-bg,.gk-tab{width:74px}.gk-tab{padding-left:8px}.gk.a .gk-tab{padding-right:8px}.gk-g{font-size:22px}.gk-m{font-size:13px;padding:3px 9px}.gk-k{width:54px;height:44px}.gk-c{gap:6px;padding-right:12px}.gk.a .gk-c{padding-left:12px}.gk-n{font-size:21px}.gk-t{padding-left:96px}.gk.a .gk-t{padding-left:22px;padding-right:96px}}
+@media (prefers-reduced-motion:reduce){.gk *{animation:none!important}.gk-b{transform:skewX(var(--sk))}.gk-t{transform:skewX(var(--sk))}.gk-rs{transform:translateY(-1.3em)}}
+
+/* v1.1.6: schermata Tattiche (slot 1/2 a sinistra del campo, riga tattica, panchina a carte) */
+.tkh{display:flex;gap:8px;padding:4px 0 6px;align-items:stretch}
+.tks{flex:0 0 42%;min-width:0;display:flex;flex-direction:column;gap:5px}
+.tkp{flex:1;min-width:0;position:relative;min-height:276px}
+.tkf{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(0deg,#2f9a54 0 14.28%,#2a8d4d 14.28% 28.56%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.tkcg{display:grid;grid-template-columns:1fr auto;column-gap:6px;align-items:start;padding-bottom:3px;border-bottom:1px solid rgba(128,128,128,.25)}
+.tkcg .mc1{font-size:10px;letter-spacing:.1em;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.tkcg .mc2{grid-column:1/-1;font-size:14px;margin-top:1px;line-height:1.12}
+.tkmn{white-space:nowrap;font-weight:800;font-size:11px;background:var(--acc);color:var(--onacc);border-radius:999px;padding:2px 8px;line-height:1.3}
+.tksc{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tksc img{width:30px;height:30px;object-fit:contain;flex:none}
+.tksc span{font-weight:900;font-size:26px;line-height:1;white-space:nowrap}
+.tknm{display:flex;justify-content:space-between;gap:6px;font-weight:700;font-size:11px;color:var(--muted);margin-top:-3px}
+.tknm span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkcmp{margin-top:auto;display:flex;flex-direction:column;gap:4px}
+.tkr{height:68px;overflow:hidden;background:var(--card);border:1px solid var(--border);border-left:3px solid rgba(128,128,128,.5);border-radius:10px;padding:3px 6px 4px;min-width:0}
+.tkr.o{border-left-color:#d4262c}.tkr.i{border-left-color:#16a34a}.tkr.s{border-left-color:#e8a21a}
+.tkrt{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:8.5px;font-weight:900;letter-spacing:.06em}
+.tkr.o .tkrt b{color:#d4262c}.tkr.i .tkrt b{color:#16a34a}.tkr.s .tkrt b{color:#c58a10}
+.tkrt em{font-style:normal;background:rgba(128,128,128,.22);border-radius:5px;padding:0 4px;font-size:9px;letter-spacing:0;line-height:1.5;color:var(--white)}
+.tkrv{margin-left:auto;font-size:15px;font-weight:900;letter-spacing:0;display:flex;align-items:baseline;gap:2px;line-height:1}
+.tkdl{font-size:9px;font-weight:900}.tkdl.p{color:#16a34a}.tkdl.n{color:#dc2626}.tkdl.z{color:var(--muted)}
+.tkrn{white-space:nowrap;overflow:hidden;font-size:12.5px;font-weight:900;line-height:1.1;margin-top:2px}
+.tkrn .abi{margin-left:3px}
+.tkrs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3px;text-align:center}
+.tkrs div{font-size:12.5px;font-weight:900;line-height:1.1}.tkrs div.g{color:#16a34a}.tkrs div.b{color:#dc2626}
+.tkrs small{display:block;font-size:7.5px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+.tkr.ph{display:grid;place-items:center;border:1.5px dashed rgba(128,128,128,.45);background:none;padding:0}
+.tkr.ph span{font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--muted);opacity:.7}
+.tkb{display:flex;gap:5px}
+.tkbo{flex:1;background:var(--acc);color:var(--onacc);border-radius:999px;font-weight:800;font-size:11.5px;padding:5px 4px;text-align:center;cursor:pointer}
+.tkbn{flex:0 0 auto;background:var(--card2);color:var(--white);border:1px solid var(--border);border-radius:999px;font-weight:800;font-size:11px;padding:4px 11px;text-align:center;cursor:pointer}
+.tkbo.off,.tkbn.off{opacity:.35;pointer-events:none}
+.tktr{display:grid;grid-template-columns:76px 1fr 1fr;gap:6px;margin:6px 0 0}
+.tktc{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:5px 8px 6px;cursor:pointer;min-width:0}
+.tktc small{display:block;white-space:nowrap;font-size:8.5px;font-weight:900;letter-spacing:.08em;color:#2563eb}
+.tktc.a small{color:#d4262c}.tktc.m small{color:var(--muted)}
+.tktc b{display:flex;align-items:center;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--white)}
+.tktc b:after{content:"▾";margin-left:auto;padding-left:3px;font-size:10px;color:var(--muted);flex:none}
+.tktc.o{border-color:var(--acc);box-shadow:0 0 0 3px rgba(128,128,128,.2)}.tktc.o b:after{content:"▴";color:var(--acc)}
+.tktp{margin:8px 0 0;background:var(--card);border:1.5px solid var(--acc);border-radius:14px;padding:8px 10px 10px}
+.tktt{font-size:10px;font-weight:900;letter-spacing:.08em;color:#2563eb;margin-bottom:6px}.tktt.a{color:#d4262c}.tktt.m{color:var(--muted)}
+.tkop{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--border);border-radius:12px;padding:7px 10px;margin-top:5px;cursor:pointer}
+.tkop .tke{font-size:18px;line-height:1.2}.tkop b{font-size:13px}.tkop small{display:block;font-size:11px;color:var(--muted);line-height:1.3;margin-top:1px;font-weight:600}
+.tkop.on{border-color:var(--acc);background:rgba(128,128,128,.14)}
+.tkfm{display:flex;flex-wrap:wrap;gap:5px}
+.tkfb{background:var(--card2);border:1px solid var(--border);border-radius:9px;font-size:12.5px;font-weight:800;padding:8px 10px;cursor:pointer}
+.tkfb.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.tkbh{display:flex;align-items:baseline;justify-content:space-between;padding:12px 4px 0}.tkbh b{font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.08em}.tkbh span{font-size:11px;color:var(--muted);font-weight:700}
+.tkgr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 0}
+.tkgc{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:6px 2px;text-align:center;cursor:pointer;position:relative;min-width:0}
+.tkgc img{width:34px;height:28px;object-fit:contain;display:block;margin:0 auto}
+.tkgk{display:grid;place-items:center;width:28px;height:28px;margin:0 auto;border-radius:50%;background:rgba(128,128,128,.25);font-size:10px;font-weight:900}
+.tkgn{font-size:11px;font-weight:800;line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;padding:0 3px}
+.tkgr2{font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.tkgo{font-size:15px;font-weight:900;line-height:1.1}
+.tkcd{position:absolute;left:6px;top:6px;width:7px;height:7px}.tkga{position:absolute;right:4px;top:3px;font-size:11px;line-height:1}
+.tkgc.sel{border-color:#16a34a;background:rgba(22,163,74,.14);box-shadow:0 0 0 3px rgba(22,163,74,.2)}.tkgc.dim{opacity:.4}
+.tkgu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:default;border-style:dashed;background:none}
+.tkgb{font-size:22px;font-weight:900;line-height:1}.tkgb.z{color:#dc2626}
+.tkgu small{font-size:9px;font-weight:800;color:var(--muted);line-height:1.1}
+.tkud{margin-top:3px;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;cursor:pointer}
+.tkl{position:absolute;border:1.5px solid rgba(255,255,255,.55);pointer-events:none}
+.tkmid{left:0;right:0;top:50%;height:0;border-width:1.5px 0 0}
+.tkcc{left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%}
+.tkb1{left:24%;right:24%;top:0;height:16%;border-top:0}.tkb2{left:24%;right:24%;bottom:0;height:16%;border-bottom:0}
+.tkln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tkd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;width:42px}
+.tkc{width:22px;height:22px;border-radius:50%;background:#a50044;color:#fff;font-weight:800;font-size:10.5px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);position:relative}
+.tkc.tkv{background:rgba(0,0,0,.35);border-style:dashed;font-size:8px}
+.tks2{font-size:8px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8);white-space:nowrap;max-width:42px;overflow:hidden;text-overflow:ellipsis;line-height:1.05}
+.tkd.sel .tkc{box-shadow:0 0 0 3px #e8a21a,0 0 10px 2px rgba(232,162,26,.8);animation:tkpl 1.1s ease-in-out infinite}
+.tkd.tg .tkc{box-shadow:0 0 0 3px #16a34a,0 0 10px 2px rgba(22,163,74,.8)}
+.tkd.sel .tks2,.tkd.tg .tks2{font-weight:900}
+.tkc i{position:absolute;right:-9px;top:auto;bottom:6px;width:13px;height:13px;border-radius:50%;background:#16a34a;color:#fff;font-style:normal;font-size:8px;display:grid;place-items:center;font-weight:900;border:1px solid #fff}
+.tkc em.tkbg{position:absolute;top:-5px;font-style:normal;font-size:9px;line-height:1;background:#fff;border-radius:5px;padding:1px;box-shadow:0 0 0 1px rgba(0,0,0,.25);z-index:3}
+.tkc em.tkbg.y{left:-6px;top:auto;bottom:3px;font-size:8px;padding:1px 0}.tkc em.tkbg.i{right:-6px;color:#d4262c;font-weight:900;padding:0 2px}.tkc em.tkbg.a{right:-6px}
+@keyframes tkpl{50%{transform:scale(1.12)}}
+.tkk .tkc{width:30px;height:24px;border-radius:0;background:none;border:0;box-shadow:none}
+.tkk .tkc img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.tkk .tkc b{position:absolute;bottom:-3px;right:-6px;background:#111;color:#fff;font-size:8px;font-weight:800;border-radius:6px;padding:0 3px;line-height:1.3;border:1px solid #fff}
+.tkk .tks2{margin-top:3px}
+.tkk.sel .tkc{box-shadow:none;filter:drop-shadow(0 0 4px #e8a21a) drop-shadow(0 0 2px #e8a21a)}
+.tkk.tg .tkc{box-shadow:none;filter:drop-shadow(0 0 4px #16a34a) drop-shadow(0 0 2px #16a34a)}
+.tkk .tkc.tkn{width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);border:2px dashed #fff}
+.tkfr{position:absolute;left:6px;bottom:4px;font-size:9.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.35);border-radius:6px;padding:1px 6px;z-index:2}
+@media (max-width:360px){.tkc em.tkbg{font-size:7.5px;top:-4px}.tkc em.tkbg.y{top:auto;bottom:2px}.tks{flex-basis:46%}.tkrt{flex-wrap:nowrap}.tkrt b{font-size:8px;letter-spacing:.03em}.tkrt em{padding:0 3px}.tkdl{font-size:8px}.tkrv{font-size:13px}.tkrn{font-size:11.5px}.tkbo{font-size:11px}.tkbn{padding:4px 6px;font-size:10.5px}.tktr{grid-template-columns:62px 1fr 1fr;gap:5px}.tktc{padding:5px 6px 6px}.tktc small{font-size:7.5px;letter-spacing:.04em}.tktc b:after{display:none}.tkgn{font-size:10px}.tkd{width:30px}.tks2{max-width:32px;font-size:6.8px}.tkk .tkc{width:26px;height:21px}.tkcg .mc2{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.tkd.sel .tkc{animation:none}}
+
+.pbtns{margin-top:12px;display:flex;gap:8px}.pbtns .btn{flex:1;min-width:0}
+.pbtns .btn{line-height:1.2;padding:6px 6px}.pbtns .btn small{font-size:11px;font-weight:600;opacity:.85}
+.gd p.li{position:relative;padding-left:14px;margin-top:4px}.gd p.li:before{content:"•";position:absolute;left:2px;color:#888}
 </style></head><body>
 <div id="app"><div id="hdr"></div><div id="main"></div><div id="nav"></div></div>
 <div id="ov"><div class="in" id="ovin"></div></div>
@@ -1113,7 +1250,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&a
 (function(){ try{ ["gesturestart","gesturechange","gestureend"].forEach(function(e){ document.addEventListener(e,function(ev){ ev.preventDefault(); },{passive:false}); });
   }catch(e){} })();
 
-var APP_VER="1.1.5";
+var APP_VER="1.1.6";
 function pl(n,s,p){ return n+" "+(n===1?s:p); }
 
 const DATA_CLUBS=[{"id":"c01","n":"Paris Saint-Germain","s":"PSG","v":0,"div":"D1","c1":"#004170","c2":"#da291c"},{"id":"c02","n":"Barcelona","s":"BAR","v":0,"div":"D1","c1":"#a50044","c2":"#004d98"},{"id":"c03","n":"Real Madrid","s":"RMA","v":0,"div":"D1","c1":"#f2f2f2","c2":"#1a3a8a"},{"id":"c04","n":"Bayern München","s":"BAY","v":0,"div":"D1","c1":"#dc052d","c2":"#ffffff"},{"id":"c05","n":"Arsenal","s":"ARS","v":0,"div":"D1","c1":"#ef0107","c2":"#ffffff"},{"id":"c06","n":"Manchester City","s":"MCI","v":0,"div":"D1","c1":"#6cabdd","c2":"#1c2c5b"},{"id":"c07","n":"Liverpool","s":"LIV","v":0,"div":"D1","c1":"#c8102e","c2":"#f6eb61"},{"id":"c08","n":"Inter","s":"INT","v":0,"div":"D1","c1":"#0a3d91","c2":"#000000"},{"id":"c09","n":"Atletico Madrid","s":"ATM","v":0,"div":"D2","c1":"#cb3524","c2":"#ffffff"},{"id":"c10","n":"Manchester United","s":"MUN","v":0,"div":"D2","c1":"#da291c","c2":"#fbe122"},{"id":"c11","n":"Borussia Dortmund","s":"BVB","v":0,"div":"D2","c1":"#fde100","c2":"#000000"},{"id":"c12","n":"Chelsea","s":"CHE","v":0,"div":"D2","c1":"#034694","c2":"#ffffff"},{"id":"c13","n":"Milan","s":"MIL","v":0,"div":"D2","c1":"#fb090b","c2":"#000000"},{"id":"c14","n":"Napoli","s":"NAP","v":0,"div":"D2","c1":"#12a0d7","c2":"#ffffff"},{"id":"c15","n":"Juventus","s":"JUV","v":0,"div":"D2","c1":"#111111","c2":"#ffffff"},{"id":"c16","n":"Fenerbahce","s":"FEN","v":0,"div":"D2","c1":"#fcd116","c2":"#1a2a6c"},{"id":"c17","n":"Bayer Leverkusen","s":"B04","v":0,"div":"D3","c1":"#e32221","c2":"#000000"},{"id":"c18","n":"Flamengo","s":"FLA","v":0,"div":"D3","c1":"#d4001f","c2":"#000000"},{"id":"c19","n":"Porto","s":"POR","v":0,"div":"D3","c1":"#003893","c2":"#ffffff"},{"id":"c20","n":"Galatasaray","s":"GAL","v":0,"div":"D3","c1":"#e30613","c2":"#fdb913"},{"id":"c21","n":"Sporting Lisboa","s":"SCP","v":0,"div":"D3","c1":"#008057","c2":"#ffffff"},{"id":"c22","n":"Benfica","s":"BEN","v":0,"div":"D3","c1":"#e83030","c2":"#ffffff"},{"id":"c23","n":"Olympiakos","s":"OLY","v":0,"div":"D3","c1":"#d2122e","c2":"#ffffff"},{"id":"c24","n":"PSV Eindhoven","s":"PSV","v":0,"div":"D3","c1":"#e2001a","c2":"#ffffff"},{"id":"c25","n":"AS Monaco","s":"ASM","v":0,"div":"D4","c1":"#e51b24","c2":"#ffffff"},{"id":"c26","n":"Palmeiras","s":"PAL","v":0,"div":"D4","c1":"#006437","c2":"#ffffff"},{"id":"c27","n":"Ajax","s":"AJA","v":0,"div":"D4","c1":"#d2122e","c2":"#ffffff"},{"id":"c28","n":"Besiktas","s":"BES","v":0,"div":"D4","c1":"#111111","c2":"#ffffff"},{"id":"c29","n":"River Plate","s":"RIV","v":0,"div":"D4","c1":"#f2f2f2","c2":"#d4001f"},{"id":"c30","n":"Al Nassr","s":"NAS","v":0,"div":"D4","c1":"#fdd51c","c2":"#0a2d8c"},{"id":"c31","n":"Boca Juniors","s":"BOC","v":0,"div":"D4","c1":"#0a3a8a","c2":"#fcd116"},{"id":"c32","n":"Santos","s":"SAN","v":0,"div":"D4","c1":"#f2f2f2","c2":"#111111"},{"id":"c33","n":"Inter Miami","s":"MIA","v":0,"div":"NL","c1":"#f7b5cd","c2":"#231f20"},{"id":"c34","n":"Panathinaikos","s":"PAN","v":0,"div":"NL","c1":"#0b7a3b","c2":"#ffffff"},{"id":"c35","n":"Celtic","s":"CEL","v":0,"div":"NL","c1":"#138a4a","c2":"#ffffff"},{"id":"c36","n":"América","s":"AME","v":0,"div":"NL","c1":"#ffd200","c2":"#0a2a6c"},{"id":"c37","n":"Raja Casablanca","s":"RAJ","v":0,"div":"NL","c1":"#00843d","c2":"#ffffff"},{"id":"c38","n":"Copenhagen","s":"FCK","v":0,"div":"NL","c1":"#f2f2f2","c2":"#1f3a7a"},{"id":"c39","n":"Shakhtar Donetsk","s":"SHA","v":0,"div":"NL","c1":"#f68b1f","c2":"#000000"},{"id":"c40","n":"LA Galaxy","s":"LAG","v":0,"div":"NL","c1":"#00245d","c2":"#ffd200"}];
@@ -1984,7 +2121,7 @@ function aiMarketRound(){
     if(canSell){ c.bal+=back; tl().push({w:G.market.round+1,n:old.n,r:old.p,o:old.ovr,f:cid,t:null,fee:back}); release(old); }
     if(t.club){ C(t.club).bal+=price; } c.bal-=price; tl().push({w:G.market.round+1,n:t.n,r:t.p,o:t.ovr,f:from||null,t:cid,fee:price}); moveTo(t,cid); t.mvs=G.season; t.ct=contractYears(t.ovr); trimSquad(cid); }); }
 function saleList(){ G.sale=(G.sale||[]).filter(function(id){ var p=G.players[id]; return p&&p.club===G.myId; }); return G.sale; }
-function toggleSale(pid){ var p=G.players[pid]; if(!p||p.club!==G.myId) return "Non è un tuo giocatore."; if(G.phase!=="pre") return "Lista trasferimenti disponibile solo in PRESEASON."; var L=saleList(),i=L.indexOf(pid); if(i>=0){ L.splice(i,1); return ""; } if(exitLocked(p)) return "Giocatore non cedibile fino alla stagione "+p.fb+"."; var mx=Math.floor(squadOf(G.myId).length/2); if(L.length>=mx) return "Limite raggiunto: massimo "+mx+" giocatori in lista trasferimenti. Toglierne uno per aggiungerne un altro."; L.push(pid); return ""; }
+function toggleSale(pid){ var p=G.players[pid]; if(!p||p.club!==G.myId) return "Non è un tuo giocatore."; if(G.phase!=="pre") return "Sul mercato: disponibile solo in PRESEASON."; var L=saleList(),i=L.indexOf(pid); if(i>=0){ L.splice(i,1); return ""; } if(exitLocked(p)) return "Giocatore non cedibile fino alla stagione "+p.fb+"."; var mx=Math.floor(squadOf(G.myId).length/2); if(L.length>=mx) return "Limite raggiunto: massimo "+mx+" giocatori sul mercato. Toglierne uno per aggiungerne un altro."; L.push(pid); return ""; }
 function saleOffer(){ var me=G.myId,already={}; offs().forEach(function(x){ already[x.pid]=1; }); var L=shuffle(saleList().slice()).filter(function(id){ return !already[id]&&!exitLocked(G.players[id]); }); if(!L.length||rnd()>.85) return null;
   for(var k=0;k<L.length;k++){ var p=G.players[L[k]]; var price=Math.round(p.v*.9*100)/100;
     var cl=shuffle(Object.keys(G.clubs).filter(function(id){return id!==me;})).filter(function(cid){ var c=C(cid); if(p.leg&&hasLegend(cid)) return false; return price<=freeBal(cid)&&betterSlot(cid,p)&&wageBill(cid)+p.w<=WCAP[c.div]*INC[c.div]; });
@@ -2112,7 +2249,7 @@ function completeSlot(gh,ga,pens,sc){
   recordResult(fx,gh,ga,pens);
   var others=[]; list.forEach(function(f){ if(f===fx) return; var r=simulateFixture(f); var p=needsPens(f,r.gh,r.ga)?pensFor(f):null; recordResult(f,r.gh,r.ga,p); others.push({fx:f,gh:r.gh,ga:r.ga,pens:p}); });
   G.last={fx:fx,gh:gh,ga:ga,pens:pens,others:others,slot:G.slot};
-  advanceBrackets(G.slot); G.slot++; G.fx=null; }
+  advanceBrackets(G.slot); G.slot++; G.fx=null; G.news=[]; }
 
 // ---- fine stagione: calcolo ----
 function endSeasonCompute(){
@@ -2561,8 +2698,7 @@ function showPlayer(pid){ var p=G.players[pid]; if(!p) return;
   modal(pSheetTop(p,UI.vc&&p.club===UI.vc?"showClub(UI.vc)":"")+
    '<table class="tbl pst2"><tr><th class="l"></th><th>Presenze</th><th>Gol</th><th>Assist</th>'+(p.p==="P"?'<th>Subiti</th>':'')+'</tr>'+rowS("Stagione",p.st)+rowS("Carriera",p.cr)+'</table>'+
    (p.club===G.myId?'<div style="margin-top:12px;display:flex;gap:8px"><button class="btn g sm" onclick="setRole(\'cap\',\''+p.id+'\')">'+(G.cap===p.id?"Togli capitano":"Capitano")+'</button><button class="btn g sm" onclick="setRole(\'pk\',\''+p.id+'\')">'+(G.pk===p.id?"Togli rigorista":"Rigorista")+'</button></div>':"")+
-   (p.club===G.myId&&G.phase==="pre"?'<div style="margin-top:12px"><button class="btn g sm" onclick="doSale(\''+p.id+'\')">'+((G.sale||[]).indexOf(p.id)>=0?"Togli dalla lista trasferimenti":"Lista trasferimenti (−10%)")+'</button></div>':"")+
-   (p.club===G.myId&&G.phase==="pre"?'<div style="margin-top:12px"><button class="btn r sm" '+(canRelease(p)?"disabled":"")+' onclick="askRelease(\''+p.id+'\')">Svincola (+'+fm(relPrice(p))+')</button>'+(canRelease(p)?'<div class="mut" style="margin-top:6px">'+canRelease(p)+'</div>':"")+'</div>':""),true); }
+   (p.club===G.myId&&G.phase==="pre"?'<div class="pbtns"><button class="btn g sm" onclick="doSale(\''+p.id+'\')">'+((G.sale||[]).indexOf(p.id)>=0?"TOGLI DAL<br>MERCATO":"SUL MERCATO<br><small>−10%</small>")+'</button><button class="btn r sm" '+(canRelease(p)?"disabled":"")+' onclick="askRelease(\''+p.id+'\')">SVINCOLA<br><small>+'+fm(relPrice(p))+'</small></button></div>'+(canRelease(p)?'<div class="mut" style="margin-top:6px">'+canRelease(p)+'</div>':""):""),true); }
 function cf(msg,fn,yes,danger,cancel){ UI._cf=fn; modal('<div>'+msg+'</div><div class="row" style="margin-top:14px"><button class="btn g sp" onclick="'+(cancel||"closeModal()")+'">Annulla</button><button class="btn sp'+(danger?" r":"")+'" onclick="closeModal();UI._cf()">'+(yes||"Conferma")+'</button></div>'); }
 function askRelease(pid){ var p=G.players[pid],m=canRelease(p); if(m){ toast(m); return; } cf('Svincolare <b>'+esc(p.n)+'</b>?<div class="mut" style="margin-top:6px">Otterrai '+fm(relPrice(p))+' dallo svincolo, e il giocatore non potrà essere riacquistato per una stagione.</div>',function(){ doRelease(pid); },"Svincola",true,"showPlayer('"+pid+"')"); }
 function askPostRel(pid){ var p=G.players[pid]; if(canRelease(p)) return; cf('Svincolare <b>'+esc(p.n)+'</b>?<div class="mut" style="margin-top:6px">Otterrai '+fm(relPrice(p))+' dallo svincolo, e il giocatore non potrà essere riacquistato per una stagione.</div>',function(){ postRel(pid); },"Svincola",true); }
@@ -2634,8 +2770,8 @@ function selBar(lu){ var sel=UI.sel; if(!sel) return ""; var pid=sel.zone==="pit
 
 // ---------- CLASSIFICHE ----------
 function tableHtml(t,res,zones,meId){ var rows=sortTable(t,res);
-  return '<table class="tbl"><tr><th>#</th><th class="l">Squadra</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GD</th><th>Pt</th></tr>'+rows.map(function(r,i){
-    var z=zones?zones(i):""; return '<tr class="'+(r.id===meId?"me ":"")+z+'"><td>'+(i+1)+'</td><td class="l" onclick="showClub(\''+r.id+'\')" style="cursor:pointer">'+crest(r.id,16)+' '+esc(C(r.id).s)+(r.pen?' <span class="ko" title="penalità">−'+r.pen+'</span>':"")+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga)+'</td><td><b>'+r.pts+'</b></td></tr>'; }).join("")+'</table>'; }
+  return '<table class="tbl"><tr><th>#</th><th class="l">Squadra</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th><th>Pt</th></tr>'+rows.map(function(r,i){
+    var z=zones?zones(i):""; return '<tr class="'+(r.id===meId?"me ":"")+z+'"><td>'+(i+1)+'</td><td class="l" onclick="showClub(\''+r.id+'\')" style="cursor:pointer">'+crest(r.id,16)+' '+esc(C(r.id).s)+(r.pen?' <span class="ko" title="penalità">−'+r.pen+'</span>':"")+'</td><td>'+r.p+'</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+r.gf+'</td><td>'+r.ga+'</td><td>'+(r.gf-r.ga)+'</td><td><b>'+r.pts+'</b></td></tr>'; }).join("")+'</table>'; }
 function legHtml(d){ var L=d==="D1"?[["#2563eb","🥇 Titolo"],["#f59e0b","Spareggio retrocessione"],["#dc2626","Retrocessione"]]:d==="NL"?[["#16a34a","Promozione"],["#86efac","Spareggio promozione"]]:[["#16a34a","Promozione"],["#86efac","Spareggio promozione"],["#f59e0b","Spareggio retrocessione"],["#dc2626","Retrocessione"]];
   return '<div class="leg">'+L.map(function(x){ return '<span><i style="background:'+x[0]+'"></i>'+x[1].replace(/^▲/,'<b style="color:#16a34a">▲</b>').replace(/^▼/,'<b style="color:#dc2626">▼</b>')+'</span>'; }).join("")+'</div>'; }
 function pgTable(){
@@ -3034,7 +3170,10 @@ function minHtml(m,tac){ var x,big="",lab=m;
   else if(x=/^(\d+)'$/.exec(m)){ big=m; lab=+x[1]<=45?"1° tempo":"2° tempo"; }
   if(tac) return (big?'<span class="mmn">'+big+'</span>':'')+'<span class="mml tpr"><b class="tpill">TATTICHE</b><span>'+lab+'</span></span>';
   return big?'<span class="mmn">'+big+'</span><span class="mml">'+lab+'</span>':'<span class="mml">'+lab+'</span>'; }
-function matchHead(M,h,a,min,tac){ var ge=UI.glT?Date.now()-UI.glT:9e9,fx=M.fx,on=ge<1600&&!!UI.glS&&!!UI.glE,sd=on?UI.glS:"",
+var GLMS=2450; // durata della striscia gol (la pausa dopo un gol, GOAL_PAUSE, dura di più)
+function goalSeason(M,pid,shown){ var p=G.players[pid],n=p&&p.st?p.st.g||0:0; allEvs(M).filter(function(e){return M.segs[M.segs.length-1].evs.indexOf(e)<0;}).concat(shown).forEach(function(e){ if(e.t==="G"&&e.pid===pid) n++; }); return n; }
+function fitGk(){ var x=document.querySelector(".gk-x"); if(!x) return; ["gk-n","gk-a"].forEach(function(c){ var el=x.querySelector("."+c); if(!el) return; var z=parseFloat(getComputedStyle(el).fontSize),w=x.clientWidth; while(el.scrollWidth>w&&z>8){ z-=.5; el.style.fontSize=z+"px"; } }); }
+function matchHead(M,h,a,min,tac){ var ge=UI.glT?Date.now()-UI.glT:9e9,fx=M.fx,on=ge<GLMS&&!!UI.glS&&!!UI.glE,sd=on?UI.glS:"",
   dg=function(side,v){ return on&&sd===side&&v>0?'<span class="dg"><span class="o">'+(v-1)+'</span><span class="n">'+v+'</span></span>':'<span class="sgd">'+v+'</span>'; },
   hs=function(side,id){ return '<div class="mhs'+(on&&sd===side?' gs':'')+'">'+crest(id,34)+'<div class="pn tn2">'+esc(C(id).n)+'</div></div>'; },
   fan=function(){ if(typeof FANCOL==="undefined") return ""; var sa=FANS[FANCOL[fx.h]],sb=FANS[FANCOL[fx.a]];
@@ -3043,7 +3182,8 @@ function matchHead(M,h,a,min,tac){ var ge=UI.glT?Date.now()-UI.glT:9e9,fx=M.fx,o
     if(sa&&sb) return '<div class="fans sp"><div class="fh h'+(on&&sd==="h"?' fj':'')+'"><img src="'+sa+'" alt=""></div><div class="fh a'+(on&&sd==="a"?' fj':'')+'"><img src="'+sb+'" alt=""></div></div>';
     return sa?'<div class="fans'+(on&&sd==="h"?' fj':'')+'"><img src="'+sa+'" alt=""></div>':""; },
   bp=bannerParts(CAL[G.slot]),
-  gt=on?'<span class="mgt"><span class="lg '+sd+'">'+crest(sd==="h"?fx.h:fx.a,18)+'</span>GOL! '+esc(playerName(UI.glE.pid))+" "+UI.glE.min+"'"+(UI.glE.ast?' <i>assist '+esc(playerName(UI.glE.ast))+'</i>':"")+'</span>':"";
+  gt=on?(function(){ var cid=sd==="h"?fx.h:fx.a,sn=UI.glN||1,kt=KITS[cid]?'<img src="'+KITS[cid]+'" alt="">':crest(cid,46);
+    return '<span class="gk'+(sd==="a"?" a":"")+'"><i class="gk-t"><span class="gk-tk"><span class="gk-num"><span class="gk-rl"><span class="gk-rs"><i>'+(sn-1)+'</i><i>'+sn+'</i></span></span>°</span><span class="gk-tl">&nbsp;GOL STAGIONALE</span></span></i><i class="gk-b gk-b1"></i><i class="gk-b gk-b2"></i><span class="gk-b gk-b3"><i class="gk-bg"></i><span class="gk-c"><span class="gk-tab"><span class="gk-g">GOL!</span><span class="gk-m">'+UI.glE.min+"'"+'</span></span><span class="gk-k'+(KITS[cid]?"":" c")+'">'+kt+'</span><span class="gk-x"><span class="gk-n">'+esc(playerName(UI.glE.pid))+'</span>'+(UI.glE.ast?'<span class="gk-a">assist: '+esc(playerName(UI.glE.ast))+'</span>':"")+'</span></span><i class="gk-sh"></i></span></span>'; })():"";
   return '<div class="mh'+(on?' gl':'')+'"'+(on?' style="--gd:-'+ge+'ms"':'')+'><div class="mcmp"><div class="mc1">'+esc(bp[0])+'</div><div class="mc2">'+esc(bp[1])+'</div></div><div class="mhr">'+(on?'<div class="mtint '+(sd==="h"?"l":"r")+'"></div>':"")+hs("h",fx.h)+'<div class="score" id="mscore">'+dg("h",h)+' - '+dg("a",a)+'</div>'+hs("a",fx.a)+'</div><div class="mut mmin"><span class="mmv">'+minHtml(min,tac)+'</span>'+gt+'</div>'+(tac?'':(venueTxt(fx)?'<div class="mut mvn">'+esc(venueTxt(fx)+(fx.neutral?' (Campo neutro)':''))+'</div>':'')+legNote(fx)+fan())+'</div>'; }
 function mCol(head,body,bar,ov){ var m=$("match"); m.classList.add("mfix"); var sc='<div class="mscroll" id="mscroll">'+body+'</div>'; return head+(ov?'<div class="mwrap">'+sc+ov+'</div>':sc)+(bar||""); }
 function mDown(){ var e=$("mscroll"); if(e) e.scrollTop=e.scrollHeight; }
@@ -3071,10 +3211,10 @@ function renderMatch(){
   var min=M.seg?SEG_END[M.seg-1]:0,hd,bd="",bar;
   hd=matchHead(M,M.gh,M.ga,PT_NAME[M.seg]+(M.seg===2||M.seg===4?" · "+min+"'":""));
   bd+=M.seg===0?oppXiHtml(M):'<div class="card" style="padding:6px 12px">'+evsHtml(M,allEvs(M))+'</div>';
-  var pw=pendInj(myT(M)); if(pw.length) bd+='<div class="card ko" style="padding:8px 12px;font-weight:700">✚ '+pw.map(function(s){return esc(playerName(s.pid));}).join(", ")+' infortunato: va sostituito (Tattiche → Formazione).</div>';
+  var pw=pendInj(myT(M)); if(pw.length) bd+='<div class="card ko" style="padding:8px 12px;font-weight:700">✚ '+pw.map(function(s){return esc(playerName(s.pid));}).join(", ")+' infortunato: va sostituito (Tattiche).</div>';
   bar='<div class="mbar">'+'<button class="btn g" onclick="mTactics()">Tattiche</button><button class="btn sp" id="playbtn" onclick="mPlay()">'+BTN_NAME[M.seg]+'</button></div>';
   $("matchin").innerHTML=mCol(hd,bd,bar); if(M.seg>0) mDown();
-  if(UI.glT&&$("matchin").querySelector(".mh.gl")){ var hmin=PT_NAME[M.seg]+(M.seg===2||M.seg===4?" · "+min+"'":""),hh=M.gh,ha=M.ga; setTimeout(function(){ var el=$("matchin")&&$("matchin").querySelector(".mh.gl"); if(el&&UI.M===M&&!UI.anim&&!UI.mres&&!UI.mtac&&M.gh===hh&&M.ga===ha) el.outerHTML=matchHead(M,hh,ha,hmin); },Math.max(0,1600-(Date.now()-UI.glT))+60); } }
+  if(UI.glT&&$("matchin").querySelector(".mh.gl")){ var hmin=PT_NAME[M.seg]+(M.seg===2||M.seg===4?" · "+min+"'":""),hh=M.gh,ha=M.ga; setTimeout(function(){ var el=$("matchin")&&$("matchin").querySelector(".mh.gl"); if(el&&UI.M===M&&!UI.anim&&!UI.mres&&!UI.mtac&&M.gh===hh&&M.ga===ha) el.outerHTML=matchHead(M,hh,ha,hmin); },Math.max(0,GLMS-(Date.now()-UI.glT))+60); } }
 function mSnap(){ var M=UI.M,t=myT(M); if(UI.msnap&&UI.msnap.M===M&&UI.msnap.seg===M.seg) return;
   UI.msnap={M:M,seg:M.seg,slots:JSON.parse(JSON.stringify(t.slots)),bench:t.bench.slice(),subs:t.subs,used:t.used.slice(),mins:JSON.parse(JSON.stringify(t.mins)),form:t.form,tac:JSON.parse(JSON.stringify(t.tac)),gtac:JSON.parse(JSON.stringify(G.tac||{}))}; }
 function mOn(sl){ return sl.filter(function(s){return s.pid&&!s.out;}); }
@@ -3087,10 +3227,10 @@ function mDiff(){ var M=UI.M,t=myT(M),S=UI.msnap,d=[]; if(!S||S.M!==M) return d;
   else { var mv=0; t.slots.forEach(function(s,i){ var o=S.slots[i]; if(s.pid&&!s.out&&o&&o.pid!==s.pid&&a.indexOf(s.pid)>=0) mv++; }); if(mv) d.push('<b>Posizioni:</b> '+mv+' giocator'+(mv>1?"i spostati":"e spostato")); }
   [["Senza palla","def"],["Con palla","att"]].forEach(function(x){ if(S.tac[x[1]]!==t.tac[x[1]]) d.push('<b>'+x[0]+':</b> '+S.tac[x[1]]+' → '+t.tac[x[1]]); });
   return d; }
-function mTactics(){ mSnap(); UI.mtac=true; UI.mtab="sub"; UI.msel=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
+function mTactics(){ mSnap(); UI.mtac=true; UI.mtab="sub"; UI.mtp=null; UI.mprv=null; UI.msel=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
 function mBack(){ var d=mDiff(); if(!d.length){ mClose(); return; }
   cf('<div class="ct" style="margin:0 0 8px">Confermi le modifiche?</div>'+d.map(function(x){return '<div style="margin:4px 0">'+x+'</div>';}).join(""),mClose,"Conferma"); }
-function mClose(){ UI.mtac=false; UI.msel=null; UI.mps=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
+function mClose(){ UI.mtac=false; UI.mtp=null; UI.mprv=null; UI.msel=null; UI.mps=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
 function mUndo(){ var M=UI.M,t=myT(M),S=UI.msnap; if(!S||S.M!==M||!mDiff().length) return;
   t.slots=JSON.parse(JSON.stringify(S.slots)); t.bench=S.bench.slice(); t.subs=S.subs; t.used=S.used.slice(); t.mins=JSON.parse(JSON.stringify(S.mins)); t.form=S.form;
   Object.keys(t.tac).forEach(function(k){delete t.tac[k];}); Object.keys(S.tac).forEach(function(k){t.tac[k]=S.tac[k];});
@@ -3125,51 +3265,97 @@ function fTap(z,k){ var M=UI.M,t=myT(M),sel=UI.msel; UI.mmsg=null;
   var outN=G.players[S.pid].n,inN=G.players[bid].n;
   if(doSub(M,t,S.pid,bid,false)) fMsg('✓ Cambio '+t.subs+'/3: esce '+esc(outN)+', entra '+esc(inN)+'.');
   UI.msel=null; renderMatch(); }
+function thn(n){ var a=String(n).split(" "); if(/^[A-Z]\.$/.test(a[0])) return a.slice(1).join(" "); return a.length>1?a[0].charAt(0)+". "+a.slice(1).join(" "):n; }
+function fConfirm(){ var p=UI.mprv; UI.mprv=null; if(p) fTap(p.z,p.k); }
+function fPick(z,k){ var M=UI.M,t=myT(M),sel=UI.msel; UI.mtp=null;
+  if(!sel||(sel.z===z&&sel.k===k)||(sel.z==="b"&&z==="b")){ UI.mprv=null; fTap(z,k); return; }
+  if(z==="f"&&!t.slots[k]) return; if(z==="b"&&t.bench.indexOf(k)<0) return;
+  if(sel.z==="f"&&z==="f"&&t.slots[sel.k].out&&t.slots[k].out){ UI.mprv=null; fTap(z,k); return; }
+  if(sel.z!==z&&((sel.z==="f"?t.slots[sel.k].out:t.slots[k].out)||t.subs>=3||(z==="b"&&(!G.players[k]||!avail(G.players[k])||t.inj[k])))){ UI.mprv=null; fTap(z,k); return; }
+  UI.mprv={z:z,k:k}; UI.mmsg=null; renderMatch(); }
+// ---- schermata Tattiche: giocatori scelti (slot 1 e 2) a sinistra del campo, panchina a carte ----
+var TK_ST=[["ATT","at"],["DIF","df"],["TEC","te"],["FIS","fi"]];
+function tkIt(t,z,k){ if(z==="b"){ var b=G.players[k]; return b?{z:z,k:k,p:b,vac:false,role:null,ov:Math.round(b.ovr)}:null; }
+  var s=t.slots[k]; if(!s) return null; var p=s.pid?G.players[s.pid]:null,vac=!!s.out||!p;
+  return {z:z,k:k,p:p,vac:vac,role:s.role,ov:vac?null:Math.round(effOvr(p,s.role))}; }
+function tkDl(d){ return '<span class="tkdl '+(d>0?'p':d<0?'n':'z')+'">'+(d>0?'+':'')+(d||'=')+'</span>'; }
+function tkRect(cls,tag,it,ov,dlt,ref,t){ var p=it.p,real=p&&!(it.z==="f"&&it.vac),roles=it.z==="f"?[it.role]:(p?[p.p]:[]),
+  nm=real?esc(p.n)+(t.yel[p.id]?' 🟨':'')+(t.inj[p.id]?' <span class="ko">✚</span>':'')+abI(p):'Posizione vuota',
+  ss=TK_ST.map(function(x){ var v=real?p[x[1]]:"–",c=""; if(real&&ref){ var r=ref[x[1]]; c=v>r?"g":v<r?"b":""; } return '<div class="'+c+'"><small>'+x[0]+'</small>'+v+'</div>'; }).join("");
+  return '<div class="tkr '+cls+'"><div class="tkrt"><b>'+tag+'</b>'+roles.map(function(r){ return '<em>'+r+'</em>'; }).join("")+'<span class="tkrv'+(ov!=null?' '+ovCls(ov):"")+'">'+(ov!=null?ov+(dlt!=null?tkDl(dlt):""):"–")+'</span></div><div class="tkrn">'+nm+'</div><div class="tkrs">'+ss+'</div></div>'; }
+function tkCmp(t){ var sel=UI.msel,prv=sel?UI.mprv:null,A=sel?tkIt(t,sel.z,sel.k):null,B=prv?tkIt(t,prv.z,prv.k):null,
+  ph=function(n){ return '<div class="tkr ph"><span>SLOT '+n+'</span></div>'; },r1,r2;
+  if(!A){ r1=ph(1); r2=ph(2); }
+  else if(!B){ r1=tkRect("s",A.z==="b"?"PANCHINA":(A.vac?"VUOTA":"CAMPO"),A,A.ov,null,null,t); r2=ph(2); }
+  else if(A.z!==B.z){ var o=A.z==="f"?A:B,n=A.z==="f"?B:A,nov=Math.round(effOvr(n.p,o.role)),
+      ro=tkRect("o","ESCE ↓",o,o.ov,null,n.p,t),rn=tkRect("i","ENTRA ↑",n,nov,nov-o.ov,o.p,t);
+    r1=A===o?ro:rn; r2=A===o?rn:ro; }
+  else if(A.vac||B.vac){ var X=A.vac?A:B,Y=A.vac?B:A,yn=Math.round(effOvr(Y.p,X.role)),rx=tkRect("s","VUOTA",X,null,null,null,t),ry=tkRect("i","COPRE",Y,yn,yn-Y.ov,null,t);
+    r1=A===X?rx:ry; r2=A===X?ry:rx; }
+  else { var an=Math.round(effOvr(A.p,B.role)),bn=Math.round(effOvr(B.p,A.role));
+    r1=tkRect("o","SPOSTA",A,an,an-A.ov,B.p,t); r2=tkRect("i","CON",B,bn,bn-B.ov,A.p,t); }
+  return '<div class="tkcmp">'+r1+r2+'<div class="tkb"><span class="tkbn'+(A?'':' off')+'" onclick="fCancel()">Annulla</span><span class="tkbo'+(B?'':' off')+'" onclick="fConfirm()">Conferma</span></div></div>'; }
+function tkField(M,t){ var sel=UI.msel,prv=sel?UI.mprv:null,
+  rows=(FORMS[t.form]||[]).map(function(r){return r.length;}),R=rows.length,idx=0,pos=[],sl=t.slots;
+  rows.forEach(function(n,r){ for(var q=0;q<n;q++) pos[idx++]=[(q+1)/(n+1)*100,R>1?91-r*(79/(R-1)):50]; });
+  var occ=sl.map(function(s,i){ return {pid:s.out?null:s.pid,cl:""}; });
+  if(sel&&!prv&&sel.z==="f"&&occ[sel.k]) occ[sel.k].cl=" sel";
+  var ln="";
+  if(sel&&prv){ var a=sel,b=prv;
+    if(a.z==="f"&&b.z==="f"){ var pa=occ[a.k].pid,pb=occ[b.k].pid; occ[a.k]={pid:pb,cl:" tg"}; occ[b.k]={pid:pa,cl:" tg"}; if(pos[a.k]&&pos[b.k]) ln='<svg class="tkln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="'+pos[a.k][0]+'" y1="'+pos[a.k][1]+'" x2="'+pos[b.k][0]+'" y2="'+pos[b.k][1]+'" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/></svg>'; }
+    else { var fi=a.z==="f"?a.k:b.k,bid=a.z==="b"?a.k:b.k; occ[fi]={pid:bid,cl:" tg",bd:1}; } }
+  var kit=KITS[G.myId],d="";
+  sl.forEach(function(s,i){ var o=occ[i],p=o.pid?G.players[o.pid]:null,q=pos[i]; if(!q) return;
+    var ov=p?Math.round(effOvr(p,s.role)):"",inner=kit?'<span class="tkc"><img src="'+kit+'" alt=""><b>'+ov+'</b></span>':'<span class="tkc tkn">'+(p?ov:"–")+(o.bd?'<i>↑</i>':"")+'</span>';
+    if(kit&&o.bd) inner=inner.replace('</span>','<i>↑</i></span>');
+    if(!p) inner='<span class="tkc tkn tkv">'+s.role+'</span>';
+    else { var bg=(t.yel[p.id]?'<em class="tkbg y">🟨</em>':'')+(t.inj[p.id]?'<em class="tkbg i">✚</em>':(abOn(p,s.role)&&ABIL[p.ab]?'<em class="tkbg a">'+ABIL[p.ab].i+'</em>':'')); if(bg) inner=inner.replace('</span>',bg+'</span>'); }
+    d+='<div class="tkd'+(kit?" tkk":"")+o.cl+'" style="left:'+q[0]+'%;top:'+q[1]+'%" onclick="fPick(\'f\','+i+')">'+inner+'<span class="tks2">'+(p?esc(thn(p.n)):"vuota")+'</span></div>'; });
+  return '<div class="tkf"><i class="tkl tkmid"></i><i class="tkl tkcc"></i><i class="tkl tkb1"></i><i class="tkl tkb2"></i>'+ln+d+'<span class="tkfr">'+String(t.form).split("").join("-")+'</span></div>'; }
+function tacHead(M,t){ var fx=M.fx,bp=bannerParts(CAL[G.slot]),mn=M.seg?SEG_END[M.seg-1]+"'":"0'";
+  return '<div class="mh tkw"><div class="tkh"><div class="tks"><div class="tkcg"><div class="mc1">'+esc(bp[0])+'</div><span class="tkmn">'+mn+'</span><div class="mc2">'+esc(bp[1])+'</div></div><div class="tksc">'+crest(fx.h,30)+'<span>'+M.gh+' - '+M.ga+'</span>'+crest(fx.a,30)+'</div><div class="tknm"><span>'+esc(C(fx.h).n)+'</span><span>'+esc(C(fx.a).n)+'</span></div>'+tkCmp(t)+'</div><div class="tkp">'+tkField(M,t)+'</div></div></div>'; }
+function tkRow(t){ var o=UI.mtp,c=function(w,l,v,cl){ return '<div class="tktc '+cl+(o===w?' o':'')+'" onclick="mTp(\''+w+'\')"><small>'+l+'</small><b>'+esc(v)+'</b></div>'; };
+  return '<div class="tktr">'+c("form","MODULO",String(t.form).split("").join("-"),"m")+c("def","SENZA PALLA",t.tac.def,"d")+c("att","CON PALLA",t.tac.att,"a")+'</div>'; }
+function tkPanel(t){ var o=UI.mtp; if(!o) return "";
+  if(o==="form") return '<div class="tktp"><div class="tktt m">MODULO</div><div class="tkfm">'+FORM_LIST.map(function(f){ return '<span class="tkfb'+(f===t.form?' on':'')+'" onclick="mForm(\''+f+'\')">'+f.split("").join("-")+'</span>'; }).join("")+'</div></div>';
+  var L=o==="def"?DEF_ST:ATT_ST;
+  return '<div class="tktp"><div class="tktt '+(o==="att"?"a":"d")+'">'+(o==="def"?"SENZA PALLA":"CON PALLA")+'</div>'+L.map(function(x){ return '<div class="tkop'+(t.tac[o]===x.n?' on':'')+'" onclick="mTac(\''+o+'\',\''+x.n+'\')"><span class="tke">'+x.e+'</span><div><b>'+x.n+'</b><small>'+x.d+'</small></div></div>'; }).join("")+'</div>'; }
+function tkBench(t){ var sel=UI.msel,prv=sel?UI.mprv:null,selF=sel&&sel.z==="f",aVac=fSelVac(t),A=fSelP(t),aRole=selF?t.slots[sel.k].role:null,
+  ben=t.bench.map(function(id){return G.players[id];}).filter(function(p){return p;}).sort(roleSort),
+  hint=selF&&!aVac?(t.subs<3?"tocca chi entra":"cambi finiti"):(sel&&sel.z==="b"?"tocca chi esce in campo":""),
+  kit=KITS[G.myId],h='<div class="tkbh"><b>PANCHINA</b><span>'+hint+'</span></div><div class="tkgr">';
+  if(!ben.length) h+='<div class="tkgc tkgu"><small>Panchina vuota</small></div>';
+  ben.forEach(function(p){ var ok=avail(p)&&!t.inj[p.id],isSel=(sel&&sel.z==="b"&&sel.k===p.id)||(prv&&prv.z==="b"&&prv.k===p.id),dim=!ok||(selF&&(aVac||t.subs>=3)),
+      val=(selF&&!aVac&&ok&&t.subs<3&&!isSel)?Math.round(effOvr(p,aRole)):Math.round(p.ovr);
+    h+='<div class="tkgc'+(isSel?" sel":"")+(dim?" dim":"")+'" onclick="fPick(\'b\',\''+p.id+'\')"><i class="cd c'+(p.cond>=4?'g':p.cond>=3?'y':'r')+' tkcd"></i><span class="tkga">'+(ok?abI(p).replace(/^ /,""):'<span class="ko">'+(p.inj>0||t.inj[p.id]?"✚":"⛔")+'</span>')+'</span>'+(kit?'<img src="'+kit+'" alt="">':'<span class="tkgk">'+p.p+'</span>')+'<div class="tkgn">'+esc(thn(p.n))+'</div><div class="tkgr2">'+p.p+(p.p2?' · '+p.p2:"")+'</div><div class="tkgo '+ovCls(val)+'">'+val+'</div></div>'; });
+  h+='<div class="tkgc tkgu"><div class="tkgb'+(t.subs>=3?' z':'')+'">'+(3-t.subs)+'</div><small>cambi rimasti</small>'+(mDiff().length?'<span class="tkud" onclick="event.stopPropagation();mUndo()">↺ Annulla cambi</span>':"")+'</div></div>';
+  return h; }
+function tkFit(){ [].forEach.call(document.querySelectorAll("#matchin .tkrn,#matchin .tkgn"),function(e){ e.style.fontSize=""; e.style.whiteSpace=""; e.style.lineHeight=""; var f=parseFloat(getComputedStyle(e).fontSize); while(e.scrollWidth>e.clientWidth+.5&&f>8.5){ f-=.5; e.style.fontSize=f+"px"; }
+    if(e.scrollWidth>e.clientWidth+.5&&e.className==="tkgn"){ e.style.whiteSpace="normal"; e.style.fontSize="9px"; e.style.lineHeight="1.05"; } }); }
 function renderTactics(){
-  var M=UI.M,t=myT(M),h="",tab=UI.mtab==="tac"?"tac":"sub",sel=UI.msel,keep=($("matchin").querySelector("#mtacroot")&&$("mscroll"))?$("mscroll").scrollTop:0;
-  var top='<div id="mtacroot" class="row" style="margin:4px 0 8px"><b style="font-size:17px">Cambi '+t.subs+'/3</b><span class="sp"></span>'+'<button class="btn g" style="margin-left:10px;padding:6px 10px;'+(mDiff().length?"":"visibility:hidden")+'" onclick="mUndo()">Annulla cambi</button>'+'</div>';
-  top+='<div class="tabs" style="margin:0 0 8px"><button class="'+(tab==="sub"?"on":"")+'" onclick="mTab(\'sub\')">Formazione</button><button class="'+(tab==="tac"?"on":"")+'" onclick="mTab(\'tac\')">Modulo e stile</button></div>';
-  if(tab==="sub"){
-    var A=fSelP(t),aRole=(sel&&sel.z==="f")?t.slots[sel.k].role:null,aVac=fSelVac(t),rt=function(p){ return p.p+(p.p2?'<small>/'+p.p2+'</small>':""); };
-    h+=fHint(t)+'<div class="fsech">IN CAMPO</div><div class="card ffl">';
-    t.slots.forEach(function(s,i){ var act=s.pid&&!s.out,p=s.pid?G.players[s.pid]:null,isSel=sel&&sel.z==="f"&&sel.k===i,tag="",val=null,cl="";
-      if(!act){ if(sel&&!aVac&&sel.z==="f"){ tag='<span class="fact fcv">copre</span>'; val=Math.round(effOvr(A,s.role)); } else if(sel&&sel.z==="b"){ cl=" fdim"; }
-        h+='<div class="cr fred'+(isSel?" sel":"")+cl+'" onclick="fTap(\'f\','+i+')"><span class="crl">'+s.role+'</span><span class="crn">'+(s.pid?'🟥 '+esc(G.players[s.pid].n)+' · vuota':'vuota')+'</span>'+tag+(val!=null?'<span class="cro '+ovCls(val)+'">'+val+'</span>':"")+'</div>'; return; }
-      if(sel&&!isSel){ if(sel.z==="f"){ tag='<span class="fact">'+(aVac?"copre":"scambia")+'</span>'; val=Math.round(effOvr(p,aVac?t.slots[sel.k].role:s.role)); if(!aVac) val=Math.round(effOvr(A,s.role)); }
-        else { tag='<span class="fact fin">entra</span>'; val=Math.round(effOvr(A,s.role)); if(t.subs>=3) cl=" fdim"; } }
-      else val=Math.round(effOvr(p,s.role));
-      h+='<div class="cr'+(isSel?" sel":"")+cl+'" onclick="fTap(\'f\','+i+')"><span class="crl">'+s.role+'</span><span class="crn">'+esc(p.n)+abIr(p,s.role)+(t.yel[p.id]?' 🟨':"")+(t.inj[p.id]?' <span class="ko">✚</span>':"")+' <span class="fsub">'+rt(p)+'</span></span>'+((isSel||!sel)?cdot(p):"")+tag+'<span class="cro '+ovCls(val)+'">'+val+'</span></div>'; });
-    h+='</div><div class="fsech">PANCHINA</div><div class="card ffl">';
-    var ben=t.bench.map(function(id){return G.players[id];}).filter(function(p){return p;}).sort(roleSort);
-    if(!ben.length) h+='<div class="mut" style="padding:10px 0">Panchina vuota.</div>';
-    ben.forEach(function(p){ var isSel=sel&&sel.z==="b"&&sel.k===p.id,ok=avail(p)&&!t.inj[p.id],tag="",val,cl="";
-      if(!ok) cl=" fdim"; else if(sel&&!isSel){ if(sel.z==="f"&&!aVac){ tag='<span class="fact fin">entra</span>'; if(t.subs>=3) cl=" fdim"; } else cl=" fdim"; }
-      val=(sel&&sel.z==="f"&&!aVac&&!isSel&&ok)?Math.round(effOvr(p,aRole)):Math.round(p.ovr);
-      h+='<div class="cr'+(isSel?" sel":"")+cl+'" onclick="fTap(\'b\',\''+p.id+'\')"><span class="crl">'+rt(p)+'</span><span class="crn">'+esc(p.n)+abI(p)+(ok?"":' <span class="ko">'+(p.inj>0||t.inj[p.id]?"✚":"⛔")+'</span>')+'</span>'+((isSel||!sel)?cdot(p):"")+tag+'<span class="cro '+ovCls(val)+'">'+val+'</span></div>'; });
-    h+='</div>';
-  } else {
-    h+='<div class="card"><div class="ct">📋 Modulo e tattica</div><select onchange="mForm(this.value)">'+FORM_LIST.map(function(f){return '<option '+(f===t.form?"selected":"")+'>'+f+'</option>';}).join("")+'</select>'+
-      '<div style="height:4px"></div>'+tacRows(t.tac,"mTac")+'</div>'; }
-  $("matchin").innerHTML=mCol(matchHead(M,M.gh,M.ga,PT_NAME[M.seg]+(M.seg===2||M.seg===4?" · "+SEG_END[M.seg-1]+"'":""),true)+top,h,'<div class="mbar"><button class="btn w" onclick="mBack()">Torna alla partita</button></div>',""); if(keep&&$("mscroll")) $("mscroll").scrollTop=keep; }
-function mTab(t){ UI.mtab=t; UI.msel=null; UI.mmsg=null; renderMatch(); }
-function mForm(f){ changeForm(UI.M,myT(UI.M),f); renderMatch(); }
-function mTac(k,v){ myT(UI.M).tac[k]=v; renderMatch(); }
+  var M=UI.M,t=myT(M),sel=UI.msel,keep=($("matchin").querySelector("#mtacroot")&&$("mscroll"))?$("mscroll").scrollTop:0;
+  if(!sel) UI.mprv=null;
+  var h='<div id="mtacroot"></div>'+tkRow(t)+tkPanel(t)+tkBench(t);
+  $("matchin").innerHTML=mCol(tacHead(M,t),h,'<div class="mbar"><button class="btn w" onclick="mBack()">Torna alla partita</button></div>',""); if(keep&&$("mscroll")) $("mscroll").scrollTop=keep; tkFit(); }
+function mTp(w){ UI.mtp=UI.mtp===w?null:w; renderMatch(); }
+function mForm(f){ UI.mtp=null; UI.msel=null; UI.mprv=null; changeForm(UI.M,myT(UI.M),f); renderMatch(); }
+function mTac(k,v){ UI.mtp=null; myT(UI.M).tac[k]=v; renderMatch(); }
 var GOAL_PAUSE=2500; // dopo un gol il tempo si ferma: la grafica del gol (1,6 s) finisce e si legge chi ha segnato
 function mPlay(){ var M=UI.M; if(UI.anim||M.done) return;
   var mt=myT(M),pi=pendInj(mt);
   if(pi.length){ var cands=mt.bench.map(function(id){return G.players[id];}).filter(function(q){return q&&avail(q)&&!mt.inj[q.id];});
     if(mt.subs>=3||!cands.length){ pi.forEach(function(s){ s.out=true; mt.used.push(s.pid); mt.ext[s.pid]=M.seg?SEG_END[M.seg-1]:0; }); toast('✚ '+pi.map(function(s){return esc(playerName(s.pid));}).join(", ")+' infortunato: nessun cambio disponibile. Si prosegue in '+onPitch(mt).length+' uomini in campo.'); renderMatch(); return; }
-    toast('✚ '+pi.map(function(s){return esc(playerName(s.pid));}).join(", ")+' infortunato: sostituiscilo da Tattiche → Formazione prima di proseguire.'); return; }
+    toast('✚ '+pi.map(function(s){return esc(playerName(s.pid));}).join(", ")+' infortunato: sostituiscilo da Tattiche prima di proseguire.'); return; }
   var gp=mt.slots.find(function(q){return q.role==="P";});
-  if(gp&&!(gp.pid&&!gp.out)&&onPitch(mt).length){ toast('🧤 Nessun portiere in campo. Scegli tu chi va in porta da Tattiche → Formazione: tocca un giocatore e poi la posizione P (vuota), oppure fai entrare il portiere in panchina.'); return; }
-  UI.msel=null; UI.mtac=false; UI.msnap=null; UI.glT=null; UI.glE=null;
+  if(gp&&!(gp.pid&&!gp.out)&&onPitch(mt).length){ toast('🧤 Nessun portiere in campo. Scegli tu chi va in porta da Tattiche: tocca un giocatore e poi la posizione P (vuota), oppure fai entrare il portiere in panchina.'); return; }
+  UI.msel=null; UI.mtac=false; UI.msnap=null; UI.glT=null; UI.glE=null; UI.glN=0;
   var si=M.seg,t0=si?SEG_END[si-1]:0,t1=SEG_END[si];
   var gh=M.gh,ga=M.ga; var r=playSegment(M); var evs=r.evs.slice().sort(function(a,b){return a.min-b.min;});
   var shown=[],cur=t0,i=0,gl=0,glE=null;
-  function paint(){ $("matchin").innerHTML=mCol(matchHead(M,gh,ga,cur+"' · "+SEG_NAME[si]),'<div class="card" style="padding:6px 12px">'+evsHtml(M,allEvs(M).filter(function(e){return M.segs[M.segs.length-1].evs.indexOf(e)<0;}).concat(shown))+'</div>','<div class="mbar"><button class="btn g" disabled>Tattiche</button><button class="btn sp" disabled>…</button></div>'); mDown(); }
+  function paint(){ $("matchin").innerHTML=mCol(matchHead(M,gh,ga,cur+"' · "+SEG_NAME[si]),'<div class="card" style="padding:6px 12px">'+evsHtml(M,allEvs(M).filter(function(e){return M.segs[M.segs.length-1].evs.indexOf(e)<0;}).concat(shown))+'</div>','<div class="mbar"><button class="btn g" disabled>Tattiche</button><button class="btn sp" disabled>…</button></div>'); mDown(); fitGk(); }
   function step(){ var goal=false; if(!(i<evs.length&&evs[i].min<=cur&&cur>t0)) cur++;
     while(i<evs.length&&evs[i].min<=cur){ var e=evs[i++]; shown.push(e); if(e.t==="G"){ if(e.side==="h") gh++; else ga++; gl=e.side==="h"?"h":"a"; glE=e; goal=true; break; } }
-    if(gl){ UI.glS=gl; UI.glE=glE; gl=0; UI.glT=Date.now(); } paint();
+    if(gl){ UI.glS=gl; UI.glE=glE; UI.glN=goalSeason(M,glE.pid,shown); gl=0; UI.glT=Date.now(); } paint();
     var more=i<evs.length&&evs[i].min<=cur;
     if(cur>=t1&&!more){ if(goal&&!UI.fast){ UI.anim=setTimeout(function(){ UI.anim=null; afterSeg(); },GOAL_PAUSE); } else { UI.anim=null; afterSeg(); } return; }
     UI.anim=setTimeout(step,UI.fast?0:(goal?GOAL_PAUSE:85)); }
@@ -3287,72 +3473,77 @@ function openGuide(){ UI.guide=true; renderOverlay(); var o=$("ov"); if(o) o.scr
 function closeGuide(){ UI.guide=false; renderOverlay(); }
 function guideHtml(){
   var S=[
-   ["1 · Come si gioca",[
-    ["Obiettivo del gioco",["Alleni un club per un massimo di <b>30 stagioni</b>. All'inizio scegli nome, nazionalità e aspetto dell'allenatore, il tuo stile e il club da cui partire. Puoi ritirarti a fine di qualsiasi stagione.","Il gioco si salva da solo a ogni passaggio importante. Per riprendere, dal menu principale scegli <b>Continua la carriera</b>."]],
-    ["Le schede del gioco",["<b>Home</b>: prossima partita, obiettivo del presidente e notizie. <b>Rosa</b>: i tuoi giocatori. <b>Tattiche</b>: formazione e tattica. <b>Competizioni</b>: classifiche, coppe, marcatori e albo d'oro. <b>Mercato</b>: acquisti, cessioni, offerte. <b>Club</b>: conti, stadio e infrastrutture.","In alto trovi il saldo del club e la fase della stagione. Toccando il tuo avatar in alto a destra apri il <b>Profilo</b>: stile, prestigio, carriera, palmarès e record."]],
-    ["Lo stile dell'allenatore",["Lo scegli all'inizio e dà un vantaggio fisso.","<b>Tattico</b>: +4% alla forza della squadra in partita. <b>Affarista</b>: tutti i prezzi di acquisto −10%. <b>Preparatore</b>: chi resta a riposo recupera 2 punti di condizione invece di 1."]],
-    ["Prestigio",["Il prestigio va da 0 a 100 e parte da 20. Sale a fine stagione: +8 se superi l'obiettivo, +3 se lo raggiungi, e in più per ogni trofeo (Champions +10, campionato +6, coppa +3, supercoppa +2). Scende di 6 se prendi un avvertimento.","Conta quando vieni esonerato: più è alta, più club (dai più deboli in su) ti offrono la panchina."]]
+   ["1 · Panoramica",[
+    ["Obiettivo del gioco",["• Carriera da allenatore di un club, fino a un massimo di <b>30 stagioni</b>. È possibile ritirarsi al termine di qualsiasi stagione.","• Creazione dell'allenatore: nome, nazionalità, aspetto (pelle, capelli, accessori), stile e club di partenza.","• Salvataggio automatico a ogni passaggio importante. Esiste un solo salvataggio: per riprenderlo, <b>Continua la carriera</b> dal menu principale; una nuova carriera lo sostituisce."]],
+    ["Schede del gioco",["• <b>Home</b>: prossima partita, stato della rosa, obiettivo del presidente, notizie.","• <b>Rosa</b>: giocatori del club.","• <b>Tattiche</b>: formazione, modulo, stili di gioco, formazioni salvate.","• <b>Competizioni</b>: classifiche, coppa, Champions, marcatori, albo d'oro.","• <b>Calendario</b>: partite della stagione in corso.","• <b>Mercato</b>: acquisti, cessioni, offerte, trasferimenti.","• <b>Club</b>: stadio, servizi, infrastrutture, conti.","L'intestazione riporta stemma, club e stagione in corso; a destra nome dell'allenatore, stelle di prestigio del club e avatar. Il tocco sull'avatar apre il <b>Profilo</b>: stile, prestigio, carriera, palmarès, statistiche e record."]],
+    ["Home",["• <b>Prossima partita</b>: competizione, turno, avversario, stadio e relativo OVR di squadra. Le sfide tra rivali storiche sono segnalate come DERBY. In PRESEASON compare invece la scheda del Mercato.","• <b>Stato della rosa</b>: infortunati, squalificati e giocatori con condizione pari o inferiore a 2 (fino a 8 nomi).","• <b>Obiettivo del presidente</b>, con pressione ed eventuale obiettivo extra.","• <b>Notizie</b>: registro degli investimenti in stadio, servizi e infrastrutture. Le notizie vengono rimosse dopo la partita successiva."]],
+    ["Stile dell'allenatore",["Scelto a inizio carriera, fornisce un vantaggio fisso.","• <b>Tattico</b>: +4% alla forza della squadra in partita.","• <b>Affarista</b>: prezzi di acquisto −10%.","• <b>Preparatore</b>: chi resta a riposo recupera 2 punti di condizione invece di 1."]],
+    ["Prestigio",["Scala da 0 a 100; valore iniziale 20. Variazioni a fine stagione:","• obiettivo superato +8; raggiunto +3; mancato con avvertimento −6;","• trofei: Champions +10, campionato +6, coppa +3, supercoppa +2 (ciascuno).","Il prestigio determina i club disponibili dopo un esonero: da 16 con prestigio 20 fino a tutti i 40 con prestigio 100, a partire dai più deboli."]]
    ]],
    ["2 · La stagione",[
-    ["Le fasi",["<b>PRESEASON</b> (4 settimane): solo mercato. Poi si giocano i turni, nell'ordine: 7 di campionato (andata), coppa di divisione, girone di Champions, 7 di campionato (ritorno), fase finale di Champions, supercoppe e spareggio promozione. Se il tuo club non gioca in un turno, quel turno passa da solo.","<b>POSTSEASON</b>: una giornata in cui puoi solo svincolare giocatori. Poi arrivano i conti di fine stagione, il verdetto sull'obiettivo e i rinnovi dei contratti."]],
-    ["Divisioni e campionato",["Cinque divisioni da 8 squadre: D1, D2, D3, D4 e Non-League. Si gioca andata e ritorno: 14 partite. Vittoria 3 punti, pareggio 1.","A pari punti contano: differenza reti, scontri diretti, più vittorie, meno sconfitte, più gol fatti, meno gol subiti, overall della squadra inferiore, ordine alfabetico."]],
-    ["Promozioni e retrocessioni",["Le prime due salgono e le ultime due scendono. La terza della divisione inferiore e la sesta della superiore si sfidano in una partita secca, in casa della sesta: chi vince gioca nella divisione superiore (in parità, rigori). La D1 non ha divisione sopra e la Non-League non ha divisione sotto."]],
-    ["Coppa di divisione",["La giocano le 8 squadre di D1, D2, D3 e D4 (la Non-League non ha coppa): quarti e semifinali in andata e ritorno, finale in partita secca su campo neutro. Nelle doppie sfide conta la somma dei gol; se è pari, rigori."]],
-    ["Champions League",["32 club (8 per divisione, dalla D1 alla D4). Otto gironi da 4, con una squadra per divisione, andata e ritorno: 6 partite. Le prime due passano agli ottavi. Ottavi, quarti e semifinali sono in andata e ritorno; la finale è secca su campo neutro."]],
-    ["Supercoppe",["<b>Supercoppa di divisione</b>: le quattro vincitrici delle coppe giocano due semifinali e una finale, tutte partite secche su campo neutro. <b>Supercoppa Champions</b>: la vincitrice della Champions sfida la campione di D1 (se coincidono, la seconda di D1)."]],
-    ["Fine stagione",["Arrivano premi e bonus, si pagano stipendi e spese di gestione, si valuta l'obiettivo e si decidono i rinnovi dei giocatori in scadenza. Poi inizia la PRESEASON successiva."]]
+    ["Fasi",["• <b>PRESEASON</b> (4 settimane): solo mercato.","• <b>Turni di gioco</b>, nell'ordine: 7 giornate di campionato (andata); coppa di divisione; girone di Champions (6 giornate); 7 giornate di campionato (ritorno); fase finale di Champions; supercoppe; spareggio promozione. Un turno in cui il club non gioca passa automaticamente.","• <b>Fine stagione</b>: giornata di sola consultazione (classifiche, marcatori, rosa) dopo la chiusura di tutte le competizioni.","• <b>Riepilogo</b>: premi, conti, esito dell'obiettivo, prestigio. Si decide se restare al club, cercarne uno nuovo (dopo un esonero) o ritirarsi.","• <b>POSTSEASON</b>: giornata in cui è possibile soltanto svincolare giocatori. Segue la schermata <b>Panchine</b> con i cambi di allenatore dei club."]],
+    ["Campionato",["• Cinque divisioni da 8 squadre: D1, D2, D3, D4 e Non-League.","• Andata e ritorno: 14 partite. Vittoria 3 punti, pareggio 1.","• La classifica riporta: giocate (G), vinte (V), pareggiate (N), perse (P), gol fatti (GF), gol subiti (GS), differenza reti (DR), punti (Pt).","• A pari punti: differenza reti, scontri diretti, più vittorie, meno sconfitte, più gol fatti, meno gol subiti, OVR di squadra inferiore, ordine alfabetico."]],
+    ["Promozioni e retrocessioni",["• Le prime due salgono; le ultime due scendono.","• Spareggio: la terza della divisione inferiore e la sesta della superiore si sfidano in una partita secca in casa della sesta; in caso di parità, rigori. Chi vince gioca nella divisione superiore.","• La D1 non ha divisione superiore; la Non-League non ha divisione inferiore."]],
+    ["Coppa di divisione",["• Partecipano le 8 squadre di D1, D2, D3 e D4 (la Non-League non ha coppa).","• Quarti e semifinali in andata e ritorno; finale in partita secca su campo neutro.","• Nelle doppie sfide conta la somma dei gol (nessun valore doppio ai gol in trasferta); se pari, rigori."]],
+    ["Champions League",["• 32 club: 8 per divisione, dalla D1 alla D4. La Non-League non partecipa.","• Otto gironi da 4 squadre, una per divisione, andata e ritorno (6 partite). Le prime due passano agli ottavi.","• Ottavi, quarti e semifinali in andata e ritorno; finale in partita secca su campo neutro."]],
+    ["Supercoppe",["• <b>Supercoppa di divisione</b>: le quattro vincitrici delle coppe giocano due semifinali e una finale, tutte partite secche su campo neutro.","• <b>Supercoppa Champions</b>: la vincitrice della Champions sfida la campione di D1 (se coincidono, la seconda classificata di D1)."]],
+    ["Calendario",["Elenca le partite della stagione in corso, con filtri per competizione. Le gare future compaiono solo quando l'avversario è già noto. Le partite giocate mostrano il risultato e, al tocco, marcatori e stadio."]]
    ]],
    ["3 · Partita e tattica",[
-    ["Prima del fischio",["Da <b>Tattiche</b> scegli il modulo (10 disponibili) e disponi gli undici. <b>Auto 11</b> schiera da solo i migliori disponibili. Puoi salvare fino a 3 formazioni e richiamarle quando vuoi.","Dalla scheda di un giocatore nomini il <b>capitano</b> (+1% di forza della squadra se è in campo) e il <b>rigorista</b>."]],
-    ["Le palline in Tattiche",["Ogni giocatore in campo è una pallina nei colori del tuo club. Sopra l'overall c'è il ruolo in cui sta giocando; sotto, in piccolo, il suo ruolo principale e l'eventuale secondo (per esempio TS/TD). Sotto la pallina trovi il nome e i pallini della condizione.","In alto a sinistra la <b>C</b> indica il capitano, in basso a sinistra la <b>R</b> il rigorista. In alto a destra compare l'icona dell'abilità, ma solo se è attiva. In basso a destra un'icona segnala infortunio, squalifica o 3 gialli (alla prossima ammonizione salta una partita).","Se il nome ha lo sfondo arancione il giocatore è fuori ruolo: fisso se il ruolo è affine, lampeggiante se è lontano. Il giocatore selezionato per un cambio diventa bianco (col secondo colore del club, se il club gioca in bianco)."]],
-    ["Stili di gioco: senza palla e con palla",["La tattica ha due scelte. <b>Senza palla</b> (come difendi): <b>🧱 Blocco basso</b>: squadra compatta a protezione della propria area, concedendo pochi spazi ma lasciando il pallino del gioco agli avversari. <b>⚖️ Blocco medio</b>: linee ordinate a metà campo ed equilibrio tra copertura e pressione sul portatore di palla. <b>🧲 Pressing alto</b>: linea difensiva alta alla ricerca del recupero immediato della palla nella metà campo avversaria, col rischio di lasciare la difesa scoperta. <b>Con palla</b> (come attacchi): <b>🔄 Possesso</b>: costruzione dal basso, palleggio paziente per dominare il centrocampo e ricerca costante dell'occasione giusta. <b>🏹 Contropiede</b>: attesa e ripartenze rapide per colpire la squadra avversaria in campo aperto quando è sbilanciata in avanti. <b>🚀 Gioco diretto</b>: lanci lunghi e diretti verso gli attaccanti saltando il centrocampo, col rischio di perdere subito il possesso di palla.","Nessuno stile è sempre migliore: il Contropiede rende contro chi pressa alto, il Possesso soffre il pressing ma gestisce meglio il centrocampo, il Blocco basso frena chi attacca in modo diretto. Anche i tuoi giocatori contano: tecnica per il Possesso, fisico per il Pressing e il Gioco diretto, attacco per il Contropiede. Il vantaggio resta di pochi punti percentuali."]],
-    ["Gli allenatori delle altre squadre",["Ogni squadra ha un allenatore reale che ne determina lo stile, senza e con palla. Lo vedi sotto la formazione avversaria nella schermata pre-partita e nella rosa di ogni club: toccando il nome si apre la sua scheda. Il tuo allenatore non cambia. A fine stagione le squadre retrocesse, o che mancano l'obiettivo di almeno due posizioni per due stagioni di fila, esonerano l'allenatore. Gli esonerati si aggiungono agli allenatori liberi e i club scelgono il sostituto in ordine di prestigio (stelle), preferendo lo stile che rende di più con la propria rosa. Nella schermata Panchine vedi tutti i cambi, compreso il tuo caso."]],
-    ["Durante la partita",["Ogni partita ha 5 segmenti. Tra l'uno e l'altro c'è una pausa in cui puoi cambiare modulo e tattica e fare sostituzioni (massimo 3). Gol, espulsioni e infortuni compaiono nella cronaca."]],
-    ["ON FIRE e IRON",["Dopo 3 vittorie consecutive (in qualunque competizione) la squadra va <b>ON FIRE</b>: +2% in attacco. Dopo 3 partite consecutive senza subire gol va <b>IRON</b>: +2% in difesa. Si perdono alla prima mancata vittoria o al primo gol subito. Valgono per tutte le squadre, avversari compresi, e si vedono nella schermata pre-partita. A inizio stagione ripartono da zero."]],
-    ["Derby",["Alcune sfide tra rivali storiche (segnate DERBY nella home) danno +5% di forza alla squadra di casa e +2,5% a quella in trasferta."]],
-    ["Eliminazione diretta e rigori",["Nelle partite secche, se finiscono in parità, si va ai rigori. Nelle doppie sfide conta la somma dei gol (niente gol in trasferta) e poi i rigori. Un buon rigorista (tecnica alta) aumenta la probabilità di segnare, uno scarso la riduce.","Se una squadra resta con meno di 7 giocatori perde 3-0 a tavolino."]],
-    ["Schermate di fine partita",["Dopo il fischio vedi il risultato e i marcatori. Se vinci una coppa o un trofeo compare la schermata della vittoria; se esci da una coppa, quella dell'eliminazione, con chi ti ha battuto."]]
+    ["Formazione e moduli",["• <b>Modulo</b>: 16 disponibili (3‑4‑3, 3‑5‑2, 3‑4‑1‑2, 3‑4‑2‑1, 4‑5‑1, 4‑4‑2, 4‑3‑3, 4‑3‑1‑2, 4‑3‑2‑1, 4‑2‑3‑1, 4‑2‑4, 4‑1‑4‑1, 5‑4‑1, 5‑3‑2, 5‑2‑3, 5‑2‑2‑1).","• <b>Auto 11</b>: schiera automaticamente i migliori giocatori disponibili.","• <b>Panchina</b>: 7 giocatori; gli altri sono in tribuna.","• <b>Formazioni salvate</b>: fino a 3, ciascuna con modulo e stili di gioco. Si possono caricare (📂), rinominare (✏️) ed eliminare (🗑, con conferma).","• <b>Capitano</b> (+1% alla forza della squadra se in campo) e <b>rigorista</b>: si assegnano dalla scheda del giocatore.","• <b>Slot laterali LD/LS</b>: nei moduli con difesa a tre gli esterni di centrocampo occupano slot laterali. Sul proprio lato ED e TD (destra) oppure ES e TS (sinistra) giocano senza penalità e valgono per il proprio ruolo; sul lato opposto vale l'affinità di ruolo; gli altri ruoli li occupano come terzini."]],
+    ["Schermata Tattiche",["• Ogni giocatore in campo è rappresentato dalla maglia nei colori del club (portieri in fucsia). Sulla maglia compaiono il ruolo principale (ed eventuale secondo) e l'OVR nel ruolo dello slot occupato; sotto, nome e indicatore di condizione.","• <b>C</b> (capitano) e <b>R</b> (rigorista) sono indicati sul giocatore; in alto a destra compare l'icona dell'abilità, se attiva.","• <b>Infortunio</b>: croce rossa con le partite di assenza. <b>Squalifica</b>: cartellino rosso con le giornate. <b>Diffida</b> (3 gialli): nome in giallo; alla prossima ammonizione si salta una partita.","• <b>Fuori ruolo</b>: nome su fondo arancione, fisso se il ruolo è affine, lampeggiante se lontano.","• Per spostare o sostituire si tocca un giocatore e poi il secondo (campo, panchina o tribuna)."]],
+    ["Stili di gioco",["La tattica prevede due scelte indipendenti.","• <b>Senza palla</b>: <b>🧱 Blocco basso</b> (squadra compatta a protezione della propria area: pochi spazi concessi, pallino agli avversari); <b>⚖️ Blocco medio</b> (linee ordinate a metà campo, equilibrio tra copertura e pressione sul portatore); <b>🧲 Pressing alto</b> (linea difensiva alta per il recupero immediato nella metà campo avversaria, con il rischio di lasciare la difesa scoperta).","• <b>Con palla</b>: <b>🔄 Possesso</b> (costruzione dal basso e palleggio paziente per dominare il centrocampo); <b>🏹 Contropiede</b> (attesa e ripartenze rapide per colpire una squadra sbilanciata in avanti); <b>🚀 Gioco diretto</b> (lanci lunghi verso gli attaccanti saltando il centrocampo, con il rischio di perdere subito il possesso).","Nessuno stile è sempre migliore. Il Contropiede rende contro chi pressa alto; il Possesso soffre il pressing ma gestisce meglio il centrocampo; il Blocco basso frena chi attacca in modo diretto. Contano anche i giocatori: tecnica per il Possesso, fisico per Pressing e Gioco diretto, attacco per il Contropiede. Il vantaggio complessivo resta di pochi punti percentuali."]],
+    ["Allenatori delle altre squadre",["• Ogni squadra ha un allenatore reale che ne determina lo stile (senza e con palla) e dispone di 2 o 3 moduli preferiti. A ogni stagione l'allenatore sceglie, tra questi, il modulo più adatto alla rosa; fuori da quei moduli si cambia solo temporaneamente, per assenze o espulsioni.","• L'allenatore è visibile sotto la formazione avversaria nella schermata pre-partita e nella rosa di ogni club; il tocco sul nome apre la scheda, con stili e moduli preferiti.","• A fine stagione un club esonera l'allenatore in caso di retrocessione oppure se manca l'obiettivo di almeno due posizioni per due stagioni consecutive.","• Gli esonerati vanno ad aggiungersi agli allenatori liberi. I club scelgono il sostituto in ordine di prestigio (stelle), preferendo lo stile che rende di più con la propria rosa.","• La schermata <b>Panchine</b> mostra tutti i cambi, compreso l'eventuale esonero dell'utente."]],
+    ["Durante la partita",["• Ogni partita è divisa in 5 segmenti: 0'–25', 25'–45', 45'–70', 70'–90' e recupero (4 minuti).","• Tra un segmento e l'altro la partita si ferma: è possibile cambiare modulo, stili di gioco e fare sostituzioni (massimo <b>3</b>).","• La schermata mostra il campo con i titolari e la panchina a schede. Con un giocatore selezionato, due riquadri (SLOT 1 e SLOT 2) ne confrontano i valori (ruolo, OVR nel ruolo, attacco, difesa, tecnica, fisico) e mostrano l'OVR risultante dal cambio. Il cambio diventa effettivo con <b>Conferma</b>; <b>Annulla</b> lo scarta; <b>Annulla cambi</b> ripristina la situazione iniziale. Sono indicati i cambi rimasti.","• Sul campo sono segnalati abilità attive, giallo e infortunio.","• Gol, ammonizioni, espulsioni e infortuni compaiono nella cronaca. Un infortunio subito dalla propria squadra va gestito nella pausa successiva al segmento.","• Una squadra non può segnare più di 9 gol in una partita."]],
+    ["Espulsioni e inferiorità numerica",["• Il secondo giallo comporta l'espulsione. Il giocatore espulso non è sostituibile: la squadra resta in inferiorità.","• Ogni uomo in meno riduce la forza complessiva e sbilancia la squadra: il danno si distribuisce su tutti i reparti, più marcato in quello dell'espulso.","• È possibile correre ai ripari cambiando modulo, spostando giocatori o sostituendo: il riparo attenua il danno ma non lo annulla. Anche le squadre guidate dal computer provvedono in autonomia.","• Se esce il portiere, per la propria squadra decide l'utente chi va in porta (portiere in panchina oppure giocatore adattato). Le squadre del computer provvedono da sole: entra un portiere dalla panchina al posto di un giocatore di movimento, se i cambi lo consentono, altrimenti va in porta il miglior adattato.","• Una squadra con meno di 7 giocatori in campo perde 3-0 a tavolino (0-0 se entrambe sono sotto soglia)."]],
+    ["ON FIRE e IRON",["• <b>ON FIRE</b>: dopo 3 vittorie consecutive (in qualunque competizione) la squadra ottiene +2% in attacco.","• <b>IRON</b>: dopo 3 partite consecutive senza subire gol la squadra ottiene +2% in difesa.","• Si perdono alla prima mancata vittoria o al primo gol subito.","• Valgono per tutte le squadre, avversari compresi, e sono visibili nella schermata pre-partita. Ripartono da zero a ogni stagione."]],
+    ["Derby",["Alcune sfide tra rivali storiche, segnalate come DERBY nella Home, assegnano +5% di forza alla squadra di casa e +2,5% a quella in trasferta."]],
+    ["Eliminazione diretta e rigori",["• Nelle partite secche, in caso di parità, si va ai rigori. Nelle doppie sfide conta la somma dei gol, poi i rigori.","• Un buon rigorista (tecnica alta) aumenta la probabilità di segnare; uno scarso la riduce."]],
+    ["Fine partita",["Al fischio finale compaiono risultato e marcatori. Sono previste schermate dedicate per: vittoria di una coppa o di un trofeo, eliminazione da una coppa (con l'avversario che ha vinto), finale persa, promozione e retrocessione."]]
    ]],
    ["4 · I giocatori",[
-    ["OVR, attributi e ruoli",["Ogni giocatore ha un <b>OVR</b> (forza complessiva nel suo ruolo) e quattro attributi: attacco, difesa, tecnica, fisico. I ruoli sono 10: portiere, difensore centrale, terzino destro e sinistro, mediano, centrocampista, trequartista, esterno destro e sinistro, attaccante. Alcuni giocatori hanno anche un secondo ruolo.","Il valore di mercato cresce molto in fretta con l'OVR, e lo stipendio è una quota del valore. Gli OVR restano fissi nel tempo: nel gioco non ci sono crescita, invecchiamento o vivaio."]],
-    ["Abilità speciali",["Alcuni giocatori hanno un'<b>abilità</b>, indicata da un'icona vicino al nome. Ogni giocatore ne ha al massimo una e non cambia mai. Dà un bonus agli attributi e vale <b>solo quando gioca nel suo ruolo principale</b>: fuori da quel ruolo (anche in quello secondario) non ha effetto. Per questo, sul campo e durante la partita, l'icona compare solo quando l'abilità è attiva: se il giocatore non è nel suo ruolo principale, sparisce. L'OVR mostrato è sempre quello base, senza il bonus.","🧤 <b>Saracinesca</b> (portieri): +5 Difesa. ⛰️ <b>Roccia</b>: +5 Difesa. 🚧 <b>Diga</b>: +3 Difesa e +3 Fisico. 🚄 <b>Treno</b>: +3 Difesa e +3 Fisico. 🤹 <b>Funambolo</b>: +3 Tecnica e +3 Fisico. 👁️ <b>Visionario</b>: +5 Tecnica. ☄️ <b>Cecchino</b>: +5 Attacco. 💣 <b>Bomber</b>: +3 Attacco e +3 Fisico.","Il bonus conta nella forza in campo e nella scelta automatica della formazione, ma non cambia il valore di mercato."]],
-    ["Fuori ruolo",["Un giocatore in un ruolo affine rende il 10% in meno, in un ruolo lontano il 25% in meno. Nella schermata di formazione il nome del giocatore diventa arancione: fisso se il ruolo è affine, lampeggiante se è lontano. Il Centro sportivo riduce queste penalità (vedi Infrastrutture).","Il portiere è un caso a parte: un giocatore di movimento in porta è un disastro, e la squadra subisce circa il triplo dei gol. Fuori ruolo in porta è un ecatombe, non una penalità normale."]],
-    ["Condizione e stanchezza",["La condizione va da 1 a 5 e conta nella forza: ogni punto in meno toglie circa il 4% (a 1 si rende l'84%).","Chi gioca più di 45 minuti accumula fatica: ogni 3 partite così la condizione scende di 1 (la Palestra allunga questo ritmo). Chi non scende in campo e non è infortunato recupera 1 punto a partita (2 con lo stile Preparatore). Chi gioca 45 minuti o meno non perde né recupera."]],
-    ["Infortuni",["Un infortunio dura 2, 4, 8 o 16 partite (probabilità 40%, 30%, 20%, 10%). L'infortunato non gioca e non recupera condizione. In ogni segmento una squadra può subire al massimo un infortunio. Il Centro medico accorcia i tempi, la Manutenzione del terreno riduce la probabilità di infortunarsi."]],
-    ["Cartellini",["4 gialli accumulati fanno saltare la partita successiva e il conteggio riparte. Due gialli nella stessa partita sono un'espulsione e aggiungono un solo giallo al conteggio. Il rosso costa una partita. Si salta la partita successiva di qualsiasi competizione."]],
-    ["Contratti e rinnovi",["I contratti durano 5 anni per chi ha 90 di OVR o più, 4 da 80, 3 da 70, 2 sotto. A fine stagione, per i giocatori in scadenza scegli: <b>rinnovare</b> (costa il 25% dello stipendio annuo, il contratto riparte con la durata piena) oppure lasciarli andare. Finché ci sono contratti non risolti non puoi chiudere il mercato."]]
+    ["OVR, attributi e ruoli",["• <b>OVR</b>: forza complessiva nel proprio ruolo. Quattro attributi: attacco, difesa, tecnica, fisico.","• Dieci ruoli: portiere (P), difensore centrale (DC), terzino destro (TD) e sinistro (TS), mediano (MED), centrocampista (CC), trequartista (TRQ), esterno destro (ED) e sinistro (ES), attaccante (AT). Alcuni giocatori hanno anche un secondo ruolo.","• Il valore di mercato cresce molto rapidamente con l'OVR; lo stipendio è una quota del valore.","• Gli OVR sono fissi nel tempo: non sono previsti crescita, invecchiamento, ritiri o vivaio."]],
+    ["Profilo attacco/difesa",["Nei ruoli di esterno, terzino e nei ruoli centrali il contributo di attacco e di difesa dipende anche dal profilo del giocatore (attacco meno difesa) rispetto a quello tipico dello slot. Un'ala molto offensiva aumenta l'attacco e riduce la difesa; un terzino più difensivo fa il contrario. Un mediano contribuisce alla difesa in base al proprio valore difensivo, non solo all'OVR."]],
+    ["Abilità speciali",["• Ogni giocatore può avere al massimo un'abilità, indicata da un'icona accanto al nome. Non cambia mai.","• Fornisce un bonus agli attributi e vale <b>solo nel ruolo principale</b>: in un altro ruolo, anche se secondario, non ha effetto e l'icona non compare. L'OVR mostrato è sempre quello base.","• Il bonus conta nella forza in campo, nel profilo attacco/difesa e nella scelta automatica della formazione; non modifica il valore di mercato.","• 🧤 <b>Saracinesca</b> (portieri): +5 difesa. ⛰️ <b>Roccia</b>: +5 difesa. 🚧 <b>Diga</b>: +3 difesa e +3 fisico. 🚄 <b>Treno</b>: +3 difesa e +3 fisico. 🤹 <b>Funambolo</b>: +3 tecnica e +3 fisico. 👁️ <b>Visionario</b>: +5 tecnica. ☄️ <b>Cecchino</b>: +5 attacco. 💣 <b>Bomber</b>: +3 attacco e +3 fisico."]],
+    ["Fuori ruolo",["L'OVR in uno slot diverso dal proprio ruolo si riduce secondo la distanza tra i ruoli (si considera il più favorevole tra ruolo principale e secondario):","• speculare (TD↔TS, ED↔ES): −4%;","• affine: −10%;","• lontano: −25%;","• cambio estremo (difesa o mediano ↔ trequartista, esterni, attaccante): −40%;","• portiere in campo o giocatore di movimento in porta: −80% (il portiere fuori ruolo è un disastro).","Il <b>Centro sportivo</b> riduce tutte queste penalità del 25% (livello 2) o del 50% (livello 3). Gli OVR mostrati nei ruoli di campo includono la penalità."]],
+    ["Condizione e stanchezza",["• Scala da 1 a 5. Ogni punto in meno toglie circa il 4% alla forza (a 1 si rende l'84%).","• Chi gioca più di 45 minuti accumula fatica: ogni 3 partite così la condizione scende di 1 (ogni 4 o 6 con la Palestra).","• Chi non scende in campo e non è infortunato recupera 1 punto a partita (2 con lo stile Preparatore). Chi gioca 45 minuti o meno non perde né recupera.","• La condizione si azzera (torna a 5) a ogni nuova stagione."]],
+    ["Infortuni",["• Durata: 2, 4, 8 o 16 partite (probabilità 40%, 30%, 20%, 10%).","• L'infortunato non gioca e non recupera condizione.","• Una squadra può subire al massimo un infortunio per segmento.","• Il <b>Centro medico</b> accorcia i tempi (−25%, −50%); la <b>Manutenzione terreno</b> riduce la probabilità (−15%, −30%)."]],
+    ["Cartellini e squalifiche",["• 4 gialli accumulati comportano la squalifica per la partita successiva; il conteggio riparte. Due gialli nella stessa partita equivalgono a un'espulsione e aggiungono un solo giallo al conteggio.","• Doppio giallo: 1 giornata. Rosso diretto: 1 giornata (70%), 2 (20%) o 3 (10%).","• La squalifica vale per la partita successiva di qualsiasi competizione."]],
+    ["Contratti e rinnovi",["• Durata del contratto: 5 anni per OVR 90 o più, 4 da 80, 3 da 70, 2 sotto 70.","• Nella PRESEASON, nel Mercato, i giocatori in scadenza si <b>rinnovano</b> (costo: 25% dello stipendio annuo; il contratto riparte con la durata piena) oppure si lasciano andare.","• Finché restano contratti non risolti il mercato non può essere chiuso."]]
    ]],
    ["5 · Il mercato",[
-    ["Quando e come",["Si compra e si vende solo in PRESEASON, in 4 settimane (il pulsante Avanti passa alla settimana successiva). Per chiudere e iniziare la stagione servono almeno 18 giocatori e nessun contratto in scadenza irrisolto. La rosa va da 18 a 40 giocatori.","Il <b>budget mercato</b> è il saldo meno il monte stipendi e le spese di gestione di fine stagione: quei soldi non sono spendibili. In pratica è il saldo che avrai a fine stagione senza contare i premi."]],
-    ["Prezzi",["Da un club un giocatore costa il suo valore. Dagli svincolati costa il 25% del valore. Se svincoli un tuo giocatore incassi il 25% del valore.","Nell'elenco puoi cercare per nome, filtrare per ruolo, scegliere tra Svincolato e Sotto contratto, mostrare solo gli acquisti economicamente realizzabili (spuntando la casella) e ordinare per Overall o per Prezzo: un secondo tocco inverte l'ordine."]],
-    ["Offerte d'acquisto",["Per un giocatore di un altro club scegli tra tre offerte: prezzo pieno, −10% o −25%. Non si può offrire altro. Il prezzo pieno viene sempre accettato; con gli sconti il club può rifiutare.","La probabilità di accettazione dipende dagli anni di contratto rimasti. −10%: 75% con 1 anno, 65% con 2, 50% con 3 o più. −25%: 40% con 1 anno, 30% con 2, 15% con 3 o più.","Se il club rifiuta, quel giocatore resta bloccato fino alla fine della PRESEASON e non puoi riprovare. Un club non cede comunque un giocatore se la sua rosa è a 20 o meno, o se resterebbe sotto il minimo del ruolo."]],
-    ["Limiti e blocchi",["3 svincoli per finestra (PRESEASON e POSTSEASON, contate separatamente) e 3 ingaggi dalla lista svincolati in PRESEASON.","Uno svincolato che compri non puoi svincolarlo né cederlo fino alla PRESEASON di due stagioni dopo. Un giocatore che svincoli non puoi riprenderlo dagli svincolati fino ad allora, ma puoi comprarlo dal club che lo ha preso. Un giocatore comprato da un club non è svincolabile nella stessa stagione."]],
-    ["Offerte e lista trasferimenti",["Durante la PRESEASON i club ti fanno offerte per i tuoi giocatori, di solito intorno al loro valore o un po' sopra. Restano nella scheda Offerte fino alla chiusura del mercato; accettando incassi subito e il giocatore parte.","Dalla scheda di un tuo giocatore lo metti in <b>lista trasferimenti</b> 🏷️ (al massimo metà della rosa, solo in PRESEASON): è in vendita al 90% del valore e le offerte arrivano molto più spesso. La lista si azzera a fine mercato. La scheda Trasferimenti mostra tutti i movimenti delle altre squadre."]],
-    ["Leggende",["Campioni del passato (OVR 94+) in una sezione speciale del Mercato, senza stipendio. Ogni club può averne una sola, tu come le squadre IA. Costano un prezzo fisso; se sono già accasati costano di più e il club deve poterli cedere. Non contano nel limite dei 3 ingaggi dalla lista svincolati. Una volta comprata, una leggenda non si può svincolare né cedere fino alla PRESEASON di due stagioni dopo. Anche le squadre IA più ricche possono prenderle."]],
-    ["Le squadre IA",["I club controllati dal computer comprano e vendono tra loro, rispettando un tetto agli stipendi e tenendo i ruoli minimi, e investono nelle infrastrutture. A fine stagione anche loro vendono d'ufficio se vanno in rosso."]]
+    ["Funzionamento",["• Si compra e si vende solo in PRESEASON, in 4 settimane (il pulsante di avanzamento passa alla settimana successiva). Le settimane non giocate passano comunque: il mondo prosegue.","• Per chiudere il mercato servono almeno 18 giocatori (almeno 2 portieri) e nessun contratto in scadenza irrisolto. Rosa: da 18 a 40 giocatori. Se mancano giocatori, alla chiusura il gioco ingaggia i più economici (con conferma).","• <b>Budget mercato</b> = saldo meno monte stipendi e spese di gestione di fine stagione: è il saldo previsto a fine stagione senza contare i premi."]],
+    ["Prezzi",["• Da un club: valore del giocatore.","• Dagli svincolati: 25% del valore.","• Svincolo di un proprio giocatore: si incassa il 25% del valore.","• L'elenco consente ricerca per nome, filtro per ruolo (primario, secondario o entrambi), contratto (Svincolato / Sotto contratto), solo acquisti realizzabili, ordinamento per OVR o prezzo (un secondo tocco inverte l'ordine)."]],
+    ["Offerte d'acquisto",["• Per un giocatore di un altro club si sceglie tra tre offerte: prezzo pieno, −10%, −25%.","• Il prezzo pieno è sempre accettato. Gli sconti possono essere rifiutati; la probabilità di accettazione dipende dagli anni di contratto rimasti:","• −10%: 75% con 1 anno, 65% con 2, 50% con 3 o più;","• −25%: 40% con 1 anno, 30% con 2, 15% con 3 o più.","• Dopo un rifiuto il giocatore resta bloccato fino alla fine della PRESEASON.","• Un club non cede comunque un giocatore se la sua rosa è a 20 o meno, o se resterebbe sotto il minimo del ruolo."]],
+    ["Limiti e blocchi",["• 3 svincoli per finestra (PRESEASON e POSTSEASON, contate separatamente).","• 3 ingaggi dalla lista svincolati per PRESEASON.","• Uno svincolato ingaggiato non è svincolabile né cedibile fino alla PRESEASON di due stagioni dopo.","• Un giocatore svincolato non può essere riacquistato dagli svincolati fino ad allora; resta acquistabile dal club che lo ha preso.","• Un giocatore comprato da un club non è svincolabile nella stessa stagione."]],
+    ["Offerte ricevute e giocatori sul mercato",["• In PRESEASON i club presentano offerte per i giocatori del club, di solito intorno al loro valore o poco sopra. Restano nella scheda Offerte fino alla chiusura del mercato; accettando si incassa subito e il giocatore parte.","• Dalla scheda di un proprio giocatore è possibile metterlo <b>SUL MERCATO</b> 🏷️ (al massimo metà della rosa, solo in PRESEASON): viene proposto al 90% del valore e le offerte arrivano molto più spesso. Chi è sul mercato viene tolto a fine mercato.","• La scheda <b>Trasferimenti</b> mostra i movimenti delle altre squadre."]],
+    ["Leggende",["• Campioni del passato (OVR 94 o più), in una sezione speciale del Mercato, senza stipendio.","• Ogni club può averne una sola, club controllati dal computer compresi.","• Prezzo fisso; se già accasate costano di più e il club deve poterle cedere.","• Non rientrano nel limite dei 3 ingaggi dalla lista svincolati.","• Una leggenda acquistata non è svincolabile né cedibile fino alla PRESEASON di due stagioni dopo."]],
+    ["Squadre controllate dal computer",["Comprano e vendono tra loro rispettando un tetto agli stipendi e i ruoli minimi, e investono nelle infrastrutture. A fine stagione vendono d'ufficio se vanno in rosso."]]
    ]],
    ["6 · Soldi e obiettivi",[
-    ["Il saldo",["Hai un solo saldo, come un conto in banca. A inizio stagione incassi la quota della divisione e quella del partner commerciale. Le cessioni incassano subito; premi e ricavi dei servizi arrivano a fine stagione, quando si pagano anche stipendi e spese di gestione. Nella scheda Club vedi la previsione del saldo."]],
-    ["Il partner commerciale",["All'inizio di ogni stagione scegli tra due partner. Il <b>partner internazionale</b> paga tutto subito. Il <b>partner nazionale</b> (globale in D1) paga meno subito ma dà un bonus a fine stagione se raggiungi l'obiettivo.","Esempio in D1: internazionale 50 M subito; globale 35 M subito più 35 M di bonus. In D2: 25 M contro 20 M + 15 M. In D3: 15 contro 10 + 12. In D4: 12,5 contro 7,5 + 10. In Non-League: 10 contro 7 + 8."]],
-    ["Premi di fine stagione",["Il monte premi di campionato si divide per posizione: dal 1° all'8° posto prende il 25, 18, 15, 12, 10, 8, 7 e 5%. La coppa paga di più a chi va avanti: vincitrice 10% del reddito di divisione, finalista 5%, semifinalista 2,5%, ai quarti 1%.","In Champions: 1,5 M per il girone più 0,8 M a vittoria e 0,4 M a pareggio, poi +2 M agli ottavi, +3 ai quarti, +5 in semifinale, +8 in finale e +14 per chi vince."]],
-    ["Obiettivo del presidente",["A inizio stagione il presidente fissa l'obiettivo in base alla forza del club nella sua divisione. <b>Prime tre per forza</b>: titolo in D1, <b>Promozione</b> nelle altre divisioni. <b>4ª e 5ª</b>: <b>Metà classifica</b> (chiudere entro il 5° posto). <b>Ultime tre</b>: <b>Salvezza</b>, in NL <b>Evitare l'ultimo posto</b>.","A fine stagione l'esito è: <b>superato</b> (2 o più posti meglio), <b>raggiunto</b>, <b>sufficiente</b> (1 posto peggio) o <b>mancato</b> (2 o più peggio: avvertimento, −6 prestigio). Con la Promozione, essere promossi anche via spareggio vale come raggiunto.","<b>Salvezza</b> vale se non retrocedi (anche da 6° se vinci lo spareggio). In NL chiudere ultimi è obiettivo mancato.","<b>Pressione del presidente</b>: una sufficienza vale 2 punti, un avvertimento 3. A 6 punti sei esonerato (quindi 3 sufficienze, 2 avvertimenti, 2 sufficienze + 1 avvertimento). Un obiettivo raggiunto toglie 3 punti, uno superato 4 (mai sotto zero). Esonero immediato anche con la retrocessione e con l'ultimo posto in NL.","Il bonus del partner nazionale si incassa solo se superi o raggiungi l'obiettivo."]],
-    ["Obiettivo extra",["Quando scegli il partner puoi sommare un obiettivo extra facoltativo: vincere la coppa, vincere la Champions (in D1) o passare il girone (nelle altre divisioni), miglior difesa, miglior attacco o miglior differenza reti del campionato. Se lo centri incassi un premio pari al 3% del reddito della divisione; se lo manchi non perdi nulla."]],
-    ["Esonero",["Vieni esonerato se retrocedi, se chiudi ultimo in NL, oppure quando la <b>pressione del presidente</b> arriva a 6 (vedi Obiettivo del presidente). Raggiungere l'obiettivo la riduce. Dopo l'esonero scegli un nuovo club tra quelli che ti vogliono (dipende dal prestigio) oppure ti ritiri."]],
-    ["Saldo in rosso",["Se dopo la POSTSEASON il saldo è negativo, il club vende d'ufficio al 75% del valore i giocatori più pagati finché il saldo torna positivo o la rosa scende a 18. Non vengono mai venduti d'ufficio i portieri se te ne resterebbero meno di 2. Se non basta, il debito si azzera ma la stagione dopo parti con 5 punti di penalità."]]
+    ["Saldo",["• Un solo saldo, come un conto in banca.","• A inizio stagione: quota della divisione e quota del partner commerciale.","• Le cessioni incassano subito; premi e ricavi dei servizi arrivano a fine stagione, insieme al pagamento di stipendi e spese di gestione.","• La scheda Club mostra la previsione del saldo."]],
+    ["Partner commerciale",["All'inizio di ogni stagione si sceglie tra due partner.","• <b>Partner internazionale</b>: paga tutto subito.","• <b>Partner nazionale</b> (globale in D1): paga meno subito e aggiunge un bonus a fine stagione se l'obiettivo è raggiunto o superato.","Importi (M€, subito oppure subito + bonus): D1 50 / 35+35; D2 25 / 20+15; D3 15 / 10+12; D4 12,5 / 7,5+10; Non-League 10 / 7+8."]],
+    ["Premi di fine stagione",["• Campionato: il monte premi si divide per posizione, dal 1° all'8°: 25%, 18%, 15%, 12%, 10%, 8%, 7%, 5%.","• Coppa: vincitrice 10% del reddito di divisione, finalista 5%, semifinalista 2,5%, quarti 1%.","• Champions: 1,5 M per il girone, più 0,8 M a vittoria e 0,4 M a pareggio; poi +2 M agli ottavi, +3 ai quarti, +5 in semifinale, +8 in finale e +14 per la vincitrice."]],
+    ["Obiettivo del presidente",["• Fissato a inizio stagione in base alla forza del club nella propria divisione, prima del mercato, e non cambia più.","• Prime tre per forza: titolo in D1, <b>Promozione</b> nelle altre divisioni. 4ª e 5ª: <b>Metà classifica</b> (chiudere entro il 5° posto). Ultime tre: <b>Salvezza</b>; in Non-League, <b>Evitare l'ultimo posto</b>.","• Esito: <b>superato</b> (2 o più posti meglio), <b>raggiunto</b>, <b>sufficiente</b> (1 posto peggio), <b>mancato</b> (2 o più posti peggio: avvertimento e −6 prestigio).","• Con la Promozione, essere promossi anche tramite spareggio vale come raggiunto. La Salvezza vale se non si retrocede (anche da 6° vincendo lo spareggio). In Non-League chiudere ultimi è obiettivo mancato.","• Il bonus del partner nazionale si incassa solo con obiettivo superato o raggiunto."]],
+    ["Pressione del presidente",["• Sufficienza +2 punti; avvertimento +3 punti; obiettivo raggiunto −3; superato −4 (mai sotto zero).","• A 6 punti scatta l'esonero (ad esempio 3 sufficienze, 2 avvertimenti, oppure 2 sufficienze e 1 avvertimento)."]],
+    ["Obiettivo extra",["• Si può aggiungere alla scelta del partner: vincere la coppa; vincere la Champions (D1) o passare il girone (altre divisioni); miglior difesa, miglior attacco o miglior differenza reti del campionato (valide anche a pari merito).","• Se centrato, premio pari al 3% del reddito della divisione. Se mancato non comporta perdite."]],
+    ["Esonero",["Esonero in caso di retrocessione, di ultimo posto in Non-League o di pressione a 6. Dopo l'esonero si sceglie un nuovo club tra quelli disponibili (in base al prestigio) oppure ci si ritira."]],
+    ["Saldo in rosso",["• Se dopo la POSTSEASON il saldo è negativo, il club vende d'ufficio al 75% del valore i giocatori più pagati, finché il saldo torna positivo o la rosa scende a 18. Non si vendono i portieri se ne resterebbero meno di 2.","• Se non basta, il debito viene azzerato e nella stagione successiva il club parte con 5 punti di penalità."]]
    ]],
    ["7 · Club e infrastrutture",[
-    ["Stadio e servizi",["La scheda Club mostra in alto stemma, maglia e prestigio del club, e sotto quattro linguette: <b>Stadio</b> (stadio, Impiantistica e Manutenzione terreno), <b>Servizi</b>, <b>Infrastrutture</b> e <b>Ufficio</b> (saldo, incassi e previsione). Solo in PRESEASON puoi investire in servizi che fanno incassare: Hospitality, Merchandising, Ristorazione, Customer Care, oltre all'Impiantistica. Ognuno ha 3 livelli e mostra il livello attuale e quello successivo, con il prezzo per migliorare. Costo e manutenzione annua sono una percentuale del reddito della tua divisione, perciò in D1 si spende di più e si incassa di più.","Il <b>prestigio del club</b> (stelle) cresce con la forza della squadra, la divisione e i servizi, al massimo di mezza stella a stagione; più stelle significano incassi migliori da Hospitality e Merchandising."]],
-    ["Infrastrutture sportive",["Quattro voci, ognuna con 2 miglioramenti, che si paga una volta e poi ha una manutenzione annua (la Manutenzione terreno si trova nella linguetta Stadio, le altre tre in Infrastrutture).","<b>Manutenzione terreno</b>: infortuni −15% (livello 2), −30% (livello 3). <b>Centro medico</b>: infortuni più corti del 25% e del 50%. <b>Centro sportivo</b>: penalità fuori ruolo −25% e −50% (da 10% a 7,5% o 5%, da 25% a 18,75% o 12,5%). <b>Palestra</b>: la condizione scende ogni 4 e ogni 6 partite da titolare invece che ogni 3."]]
+    ["Scheda Club",["Mostra stemma, maglia e prestigio del club, con quattro linguette:","• <b>Stadio</b>: stadio, Impiantistica, Manutenzione terreno;","• <b>Servizi</b>;","• <b>Infrastrutture</b>;","• <b>Ufficio</b>: saldo, incassi e previsione."]],
+    ["Stadio e servizi",["• Gli investimenti si effettuano solo in PRESEASON. Ogni voce ha 3 livelli; sono indicati livello attuale, livello successivo e prezzo.","• Costo e manutenzione annua sono una percentuale del reddito della divisione: in D1 si spende e si incassa di più.","• <b>Hospitality</b> e <b>Merchandising</b>: incasso annuo legato al prestigio. <b>Ristorazione</b>: incasso fisso. <b>Impiantistica</b> (con un piccolo incasso) e <b>Customer Care</b>: aumentano il prestigio.","• Il <b>prestigio del club</b> (stelle) cresce con forza della squadra, divisione e servizi, di al massimo mezza stella a stagione; più stelle significano incassi migliori da Hospitality e Merchandising."]],
+    ["Infrastrutture sportive",["Quattro voci a 2 miglioramenti: costo una tantum più manutenzione annua. La Manutenzione terreno è nella linguetta Stadio, le altre tre in Infrastrutture.","• <b>Manutenzione terreno</b>: infortuni −15% (livello 2), −30% (livello 3).","• <b>Centro medico</b>: infortuni più brevi del 25% e del 50%.","• <b>Centro sportivo</b>: penalità fuori ruolo −25% e −50%.","• <b>Palestra</b>: la condizione scende ogni 4 o 6 partite da titolare invece che ogni 3."]]
    ]],
    ["8 · Storia, record e consigli",[
-    ["Competizioni e albo d'oro",["In Competizioni trovi campionato, coppa, Champions, marcatori e Albo. L'Albo ha tre viste: Storico (chi ha vinto ogni anno), Titoli squadre e Premi (capocannonieri e assistman)."]],
-    ["Palmarès e carriera",["Nel Profilo vedi la tua carriera stagione per stagione (club, divisione, posizione, punti, gol, esito) e il palmarès con tutti i trofei vinti."]],
-    ["Statistiche dell'allenatore",["Il Profilo mostra le tue statistiche di carriera: partite, vittorie, pareggi, sconfitte, gol fatti e subiti, titoli ed esoneri. Contano tutte le competizioni e restano anche se cambi club. Una partita decisa ai rigori vale come pareggio; ogni trofeo, supercoppe comprese, vale come titolo."]],
-    ["Record",["Il Profilo raccoglie i record di squadra (più punti, più gol fatti, meno gol subiti, miglior differenza reti in una stagione di campionato, vittoria più larga) e individuali (più gol e più assist in campionato e in tutta la stagione). Puoi confrontare i record assoluti del mondo con i tuoi."]],
-    ["Consigli",["Controlla la condizione prima di ogni partita e fai turnare i titolari. Tieni sempre almeno due portieri e i ruoli minimi. Non spendere tutto il budget: ricorda stipendi e spese di fine stagione. Scegli il partner in base all'obiettivo: se non sei sicuro di raggiungerlo, meglio il partner internazionale."]]
+    ["Competizioni e albo d'oro",["Competizioni comprende campionato, coppa, Champions, marcatori e Albo. L'Albo ha tre viste: <b>Storico</b> (vincitore di ogni stagione), <b>Titoli squadre</b> e <b>Premi</b> (capocannonieri e assistman)."]],
+    ["Palmarès e carriera",["Il Profilo riporta la carriera stagione per stagione (club, divisione, posizione, punti, gol, esito) e il palmarès con tutti i trofei."]],
+    ["Statistiche dell'allenatore",["Partite, vittorie, pareggi, sconfitte, gol fatti e subiti, titoli ed esoneri, per tutte le competizioni e anche dopo un cambio di club. Una partita decisa ai rigori vale come pareggio; ogni trofeo, supercoppe comprese, vale come titolo."]],
+    ["Record",["Il Profilo raccoglie i record di squadra (più punti, più gol fatti, meno gol subiti, miglior differenza reti in una stagione di campionato, vittoria più larga) e individuali (più gol e più assist, in campionato e in tutta la stagione). I record assoluti del mondo sono confrontabili con quelli personali."]],
+    ["Consigli",["• Controllare la condizione prima di ogni partita e far ruotare i titolari.","• Tenere sempre almeno due portieri e i ruoli minimi.","• Non spendere l'intero budget: stipendi e spese di fine stagione vanno coperti.","• Scegliere il partner in base all'obiettivo: se non è sicuro raggiungerlo, meglio il partner internazionale."]]
    ]]
   ];
-  return '<div class="gd"><button class="spb g" onclick="closeGuide()" style="width:auto;padding:0 6px;height:40px;clip-path:none">‹ Indietro</button><h1>Guida</h1><p class="gi">Tocca un capitolo per aprirlo.</p>'+S.map(function(s,i){ return '<details class="ch"'+(i===0?' open':'')+'><summary>'+s[0]+'</summary>'+s[1].map(function(t){ return '<h3>'+t[0]+'</h3>'+t[1].map(function(x){return '<p>'+x+'</p>';}).join(""); }).join("")+'</details>'; }).join("")+'</div>'; }
+  return '<div class="gd"><button class="spb g" onclick="closeGuide()" style="width:auto;padding:0 6px;height:40px;clip-path:none">‹ Indietro</button><h1>Guida</h1><p class="gi">Tocca un capitolo per aprirlo.</p>'+S.map(function(s,i){ return '<details class="ch"'+(i===0?' open':'')+'><summary>'+s[0]+'</summary>'+s[1].map(function(t){ return '<h3>'+t[0]+'</h3>'+t[1].map(function(x){ return x.charAt(0)==='•'?'<p class="li">'+x.slice(1).trim()+'</p>':'<p>'+x+'</p>'; }).join(""); }).join("")+'</details>'; }).join("")+'</div>'; }
 function doContinue(){ if(!loadGame()){ toast("Salvataggio non leggibile."); return; } UI.splash=false; resetPage(UI.page);UI.page="home"; render(); }
 function startSetup(){ if(hasSave()&&!UI.confirmNew){ UI.confirmNew=true; modal('<div>Iniziare una nuova carriera? Il salvataggio attuale verrà sostituito appena scegli il club.</div><div class="row" style="margin-top:12px"><button class="btn g sp" onclick="closeModal();UI.confirmNew=false">No</button><button class="btn sp" onclick="closeModal();startSetup()">Sì</button></div>'); return; }
   UI.confirmNew=false; newWorld(Date.now()); G.myId=null; UI.splash=false; UI.setup={step:1,name:"Mister",nat:"Italia",trait:"Tattico",div:"D1"}; renderOverlay(); }
@@ -3410,7 +3601,7 @@ function endHtml(){ var S=G.sum,st=G.endStage,c=mineClub(),h="";
   return h; }
 function stayClub(){ G.objNext=nextObjective(G.myId); lim().rel=0; G.endStage="post"; saveGame(); render(); renderOverlay(); }
 function postHtml(){ var c=mineClub(),sq=squadOf(G.myId).slice().sort(roleSort);
-  return '<div class="sec-t">POSTSEASON</div><div class="card"><div class="mut">Ultima occasione per svincolare un massimo di <b>tre giocatori</b> (al 50% del rispettivo valore di mercato). Lo stipendio stagionale è già stato pagato e il monte ingaggi calerà all’inizio della prossima stagione.</div><div class="row" style="margin-top:8px"><div class="sp"><div class="mut">Saldo</div><div class="big '+(c.bal<0?"ko":"ok")+'" style="white-space:nowrap">'+fm(c.bal)+'</div></div><div class="sp"><div class="mut">Rosa</div><b>'+sq.length+' (min '+SQ_MIN+')</b></div></div><div class="mut" style="margin-top:6px">Monte stipendi annuo: <b>'+fm(wageBill(G.myId))+'</b></div><div style="margin-top:6px">Svincoli usati: <b class="'+(lim().rel>=3?"ko":"")+'">'+lim().rel+'/3</b>'+(lim().rel>=3?' · limite raggiunto, gli altri svincoli sono bloccati':"")+'</div></div>'+
+  return '<div class="sec-t">POSTSEASON</div><div class="card"><div class="mut">Ultima occasione per svincolare un massimo di <b>tre giocatori</b> (al 25% del rispettivo valore di mercato). Lo stipendio stagionale è già stato pagato e il monte ingaggi calerà all’inizio della prossima stagione.</div><div class="row" style="margin-top:8px"><div class="sp"><div class="mut">Saldo</div><div class="big '+(c.bal<0?"ko":"ok")+'" style="white-space:nowrap">'+fm(c.bal)+'</div></div><div class="sp"><div class="mut">Rosa</div><b>'+sq.length+' (min '+SQ_MIN+')</b></div></div><div class="mut" style="margin-top:6px">Monte stipendi annuo: <b>'+fm(wageBill(G.myId))+'</b></div><div style="margin-top:6px">Svincoli usati: <b class="'+(lim().rel>=3?"ko":"")+'">'+lim().rel+'/3</b>'+(lim().rel>=3?' · limite raggiunto, gli altri svincoli sono bloccati':"")+'</div></div>'+
   '<div class="card" style="padding:4px 10px">'+sq.map(function(p){ var m=canRelease(p); return '<div class="pl" style="grid-template-columns:58px 1fr auto auto">'+rbHtml(p)+'<div style="min-width:0"><div class="pn">'+esc(p.n)+'</div><div class="ps">'+ageA(p)+' · stip. '+fm(p.w)+' </div></div><div><div class="ov '+ovCls(p.ovr)+'">'+p.ovr+'</div></div><button class="btn g sm" '+(m?"disabled":"")+' onclick="askPostRel(\''+p.id+'\')">'+(m&&p.acq===G.season?"Bloccato":"+"+fm(relPrice(p)))+'</button></div>'; }).join("")+'</div>'+
   '<div class="mut" style="margin:8px 0">Bloccato = acquistato in questa stagione. Un giocatore svincolato non è riacquistabile da te per una stagione.</div><button class="btn w" onclick="postEnd()">🏁 Concludi la stagione</button>'; }
 function postRel(pid){ if(!releaseMine(pid)) return; saveGame(); render(); renderOverlay(); }
