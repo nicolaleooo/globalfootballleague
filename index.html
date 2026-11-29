@@ -532,6 +532,7 @@ em.mut{font-style:normal}
 .bch{gap:6px;margin:6px 0}
 .bch .chip{flex:1;text-align:center;padding:8px 2px;line-height:1.25}
 .bch .chip small{font-size:12px;opacity:.85}
+html.th:not(.inm) #modal .box .bch .chip small{color:inherit!important}
 
 .mkf{flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .mkl{font-size:13px;width:92px;flex:none}
@@ -1343,6 +1344,11 @@ html.th #app .chip.on.g3{background:linear-gradient(90deg,#1a9b4a 50%,#f5b301 50
 @media (prefers-reduced-motion:reduce){.gk-ic{display:none}.gk-g b{opacity:1}}
 /* banner eventi: squadra sotto il giocatore */
 .evi .tm{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;font-weight:600;color:var(--muted)}.evi .tm .crest{width:20px;height:20px;object-fit:contain}
+
+/* v1.1.6 tattiche partita: cambio al tocco + Annulla; X per annullare tutti i cambi (cella a misura fissa) */
+.tkb .tkbn{flex:1;padding:5px 4px;font-size:11.5px}
+.tkgc.tkgu{position:relative}
+.tkgc.tkgu .tkud{position:absolute;top:5px;right:5px;width:26px;height:26px;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;line-height:1}
 </style></head><body>
 <div id="app"><div id="hdr"></div><div id="main"></div><div id="nav"></div></div>
 <div id="ov"><div class="in" id="ovin"></div></div>
@@ -2117,6 +2123,7 @@ function changeForm(M,t,newForm){
   if(gk&&take.indexOf(gi)<0&&take.length) take[take.length-1]=gi; // chi sta in porta (anche un adattato) resta in porta
   if(gk&&take.indexOf(gi)>=0){ ns[gi].pid=gk.id; used[gk.id]=1; }
   pairs.forEach(function(x){ var si=x[1],p=x[2]; if(ns[si].pid||used[p.id]) return; ns[si].pid=p.id; used[p.id]=1; });
+  ns.forEach(function(q){ if(!q.pid) q.out=true; }); // posizione rimasta senza giocatore = vuota (come dopo un'espulsione)
   t.slots=ns; t.form=newForm; }
 
 // ---- fine partita: applica stati ai giocatori ----
@@ -3417,8 +3424,14 @@ function renderMatch(){
   bar='<div class="mbar">'+'<button class="btn g" onclick="mTactics()">Tattiche</button><button class="btn sp" id="playbtn" onclick="mPlay()">'+BTN_NAME[M.seg]+'</button></div>';
   $("matchin").innerHTML=mCol(hd,bd,bar); if(M.seg>0) mDown();
   if(UI.glT&&$("matchin").querySelector(".mh.gl")){ var hmin=PT_NAME[M.seg]+(M.seg===2||M.seg===4?" · "+min+"'":""),hh=M.gh,ha=M.ga; setTimeout(function(){ var el=$("matchin")&&$("matchin").querySelector(".mh.gl"); if(el&&UI.M===M&&!UI.anim&&!UI.mres&&!UI.mtac&&M.gh===hh&&M.ga===ha) el.outerHTML=matchHead(M,hh,ha,hmin); },Math.max(0,GLMS-(Date.now()-UI.glT))+60); } }
-function mSnap(){ var M=UI.M,t=myT(M); if(UI.msnap&&UI.msnap.M===M&&UI.msnap.seg===M.seg) return;
-  UI.msnap={M:M,seg:M.seg,slots:JSON.parse(JSON.stringify(t.slots)),bench:t.bench.slice(),subs:t.subs,used:t.used.slice(),mins:JSON.parse(JSON.stringify(t.mins)),form:t.form,tac:JSON.parse(JSON.stringify(t.tac)),gtac:JSON.parse(JSON.stringify(G.tac||{}))}; }
+function mState(){ var t=myT(UI.M),j=function(x){ return JSON.parse(JSON.stringify(x||{})); }; return {slots:j(t.slots),bench:t.bench.slice(),subs:t.subs,used:t.used.slice(),mins:j(t.mins),ext:j(t.ext),ent:j(t.ent),form:t.form,tac:j(t.tac),gtac:j(G.tac)}; }
+function mRestore(S){ var t=myT(UI.M),j=function(x){ return JSON.parse(JSON.stringify(x)); };
+  t.slots=j(S.slots); t.bench=S.bench.slice(); t.subs=S.subs; t.used=S.used.slice(); t.mins=j(S.mins); t.ext=j(S.ext); t.ent=j(S.ent); t.form=S.form;
+  Object.keys(t.tac).forEach(function(k){delete t.tac[k];}); Object.keys(S.tac).forEach(function(k){t.tac[k]=S.tac[k];});
+  if(G.tac){ Object.keys(G.tac).forEach(function(k){delete G.tac[k];}); Object.keys(S.gtac).forEach(function(k){G.tac[k]=S.gtac[k];}); } }
+function mSig(t){ return JSON.stringify([t.slots.map(function(s){return [s.pid,!!s.out];}),t.bench,t.subs,t.form,t.tac]); }
+function mSnap(){ var M=UI.M; if(UI.msnap&&UI.msnap.M===M&&UI.msnap.seg===M.seg) return;
+  UI.msnap=Object.assign({M:M,seg:M.seg},mState()); }
 function mOn(sl){ return sl.filter(function(s){return s.pid&&!s.out;}); }
 function mDiff(){ var M=UI.M,t=myT(M),S=UI.msnap,d=[]; if(!S||S.M!==M) return d;
   var a=mOn(S.slots).map(function(s){return s.pid;}),b=mOn(t.slots).map(function(s){return s.pid;});
@@ -3429,19 +3442,17 @@ function mDiff(){ var M=UI.M,t=myT(M),S=UI.msnap,d=[]; if(!S||S.M!==M) return d;
   else { var mv=0; t.slots.forEach(function(s,i){ var o=S.slots[i]; if(s.pid&&!s.out&&o&&o.pid!==s.pid&&a.indexOf(s.pid)>=0) mv++; }); if(mv) d.push('<b>Posizioni:</b> '+mv+' giocator'+(mv>1?"i spostati":"e spostato")); }
   [["Senza palla","def"],["Con palla","att"]].forEach(function(x){ if(S.tac[x[1]]!==t.tac[x[1]]) d.push('<b>'+x[0]+':</b> '+S.tac[x[1]]+' → '+t.tac[x[1]]); });
   return d; }
-function mTactics(){ mSnap(); UI.mtac=true; UI.mtab="sub"; UI.mtp=null; UI.mprv=null; UI.msel=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
+function mTactics(){ mSnap(); UI.mlast=null; UI.mtac=true; UI.mtab="sub"; UI.mtp=null; UI.mprv=null; UI.msel=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
 function mBack(){ var d=mDiff(); if(!d.length){ mClose(); return; }
   cf('<div class="ct" style="margin:0 0 8px">Confermi le modifiche?</div>'+d.map(function(x){return '<div style="margin:4px 0">'+x+'</div>';}).join(""),mClose,"Conferma"); }
-function mClose(){ UI.mtac=false; UI.mtp=null; UI.mprv=null; UI.msel=null; UI.mps=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
+function mClose(){ UI.mlast=null; UI.mtac=false; UI.mtp=null; UI.mprv=null; UI.msel=null; UI.mps=null; UI.mmsg=null; renderMatch(); $("match").scrollTop=0; }
 function mUndo(){ var M=UI.M,t=myT(M),S=UI.msnap; if(!S||S.M!==M||!mDiff().length) return;
-  t.slots=JSON.parse(JSON.stringify(S.slots)); t.bench=S.bench.slice(); t.subs=S.subs; t.used=S.used.slice(); t.mins=JSON.parse(JSON.stringify(S.mins)); t.form=S.form;
-  Object.keys(t.tac).forEach(function(k){delete t.tac[k];}); Object.keys(S.tac).forEach(function(k){t.tac[k]=S.tac[k];});
-  if(G.tac){ Object.keys(G.tac).forEach(function(k){delete G.tac[k];}); Object.keys(S.gtac).forEach(function(k){G.tac[k]=S.gtac[k];}); }
-  UI.msel=null; UI.mps=null; UI.mmsg=null; renderMatch(); }
+  mRestore(S); UI.mlast=null; UI.msel=null; UI.mps=null; UI.mmsg=null; renderMatch(); }
+function mLastUndo(){ var L=UI.mlast; UI.mlast=null; if(!L||L.sig!==mSig(myT(UI.M))){ renderMatch(); return; } mRestore(L.sn); UI.msel=null; UI.mmsg=null; renderMatch(); }
 function cdot(p){ return '<i class="cd c'+(p.cond>=4?'g':p.cond>=3?'y':'r')+'"></i>'; }
 function fHint(t){ return ""; }
 function fSelP(t){ var sel=UI.msel; if(!sel) return null; if(sel.z==="b") return G.players[sel.k]; var s=t.slots[sel.k]; return s&&s.pid?G.players[s.pid]:null; }
-function fSelVac(t){ var sel=UI.msel; return !!(sel&&sel.z==="f"&&t.slots[sel.k]&&t.slots[sel.k].out); }
+function fSelVac(t){ var sel=UI.msel; return !!(sel&&sel.z==="f"&&t.slots[sel.k]&&(t.slots[sel.k].out||!t.slots[sel.k].pid)); }
 function fCancel(){ UI.msel=null; UI.mmsg=null; renderMatch(); }
 var _mtT=0;
 function fMsg(x,err){ var m=$("match"),e=$("mtoast"); if(!e){ e=document.createElement("div"); e.id="mtoast"; e.setAttribute("role","status"); e.setAttribute("aria-live","polite"); m.appendChild(e); }
@@ -3453,7 +3464,7 @@ function fTap(z,k){ var M=UI.M,t=myT(M),sel=UI.msel; UI.mmsg=null;
   if(!sel){ UI.msel={z:z,k:k}; renderMatch(); return; }
   if(sel.z===z&&sel.k===k){ UI.msel=null; renderMatch(); return; }
   if(sel.z==="b"&&z==="b"){ UI.msel={z:z,k:k}; renderMatch(); return; }
-  if(sel.z==="f"&&z==="f"){ var A=t.slots[sel.k],B=t.slots[k],aVac=!!A.out,bVac=!!B.out;
+  if(sel.z==="f"&&z==="f"){ var A=t.slots[sel.k],B=t.slots[k],aVac=!!A.out||!A.pid,bVac=!!B.out||!B.pid;
     if(aVac&&bVac){ UI.msel={z:"f",k:k}; renderMatch(); return; }
     if(aVac){ // prima la posizione vuota, poi il compagno che la copre
       var pn=G.players[B.pid]; movePos(t,k,sel.k); fMsg('✓ '+esc(pn.n)+' copre '+A.role+'.'); UI.msel=null; renderMatch(); return; }
@@ -3462,19 +3473,22 @@ function fTap(z,k){ var M=UI.M,t=myT(M),sel=UI.msel; UI.mmsg=null;
     UI.msel=null; renderMatch(); return; }
   // campo <-> panchina: cambio
   var si=sel.z==="f"?sel.k:k,bid=sel.z==="b"?sel.k:k,S=t.slots[si];
-  if(S.out){ fMsg('Una posizione vuota si copre spostando un compagno, non con un cambio.',1); renderMatch(); return; }
+  if(S.out||!S.pid){ fMsg('Una posizione vuota si copre spostando un compagno, non con un cambio.',1); renderMatch(); return; }
   if(t.subs>=3){ fMsg('Hai già effettuato 3 cambi.',1); UI.msel=null; renderMatch(); return; }
   var outN=G.players[S.pid].n,inN=G.players[bid].n;
   if(doSub(M,t,S.pid,bid,false)) fMsg('✓ Cambio '+t.subs+'/3: esce '+esc(outN)+', entra '+esc(inN)+'.');
   UI.msel=null; renderMatch(); }
 function thn(n){ var a=String(n).split(" "); if(/^[A-Z]\.$/.test(a[0])) return a.slice(1).join(" "); return a.length>1?a[0].charAt(0)+". "+a.slice(1).join(" "):n; }
 function fConfirm(){ var p=UI.mprv; UI.mprv=null; if(p) fTap(p.z,p.k); }
-function fPick(z,k){ var M=UI.M,t=myT(M),sel=UI.msel; UI.mtp=null;
+function fPick(z,k){ var M=UI.M,t=myT(M),sel=UI.msel; UI.mtp=null; UI.mlast=null;
   if(!sel||(sel.z===z&&sel.k===k)||(sel.z==="b"&&z==="b")){ UI.mprv=null; fTap(z,k); return; }
   if(z==="f"&&!t.slots[k]) return; if(z==="b"&&t.bench.indexOf(k)<0) return;
-  if(sel.z==="f"&&z==="f"&&t.slots[sel.k].out&&t.slots[k].out){ UI.mprv=null; fTap(z,k); return; }
-  if(sel.z!==z&&((sel.z==="f"?t.slots[sel.k].out:t.slots[k].out)||t.subs>=3||(z==="b"&&(!G.players[k]||!avail(G.players[k])||t.inj[k])))){ UI.mprv=null; fTap(z,k); return; }
-  UI.mprv={z:z,k:k}; UI.mmsg=null; renderMatch(); }
+  if(sel.z==="f"&&z==="f"&&(t.slots[sel.k].out||!t.slots[sel.k].pid)&&(t.slots[k].out||!t.slots[k].pid)){ UI.mprv=null; fTap(z,k); return; }
+  if(sel.z!==z&&((sel.z==="f"?(t.slots[sel.k].out||!t.slots[sel.k].pid):(t.slots[k].out||!t.slots[k].pid))||t.subs>=3||(z==="b"&&(!G.players[k]||!avail(G.players[k])||t.inj[k])))){ UI.mprv=null; fTap(z,k); return; }
+  // il cambio avviene al tocco; resta il riquadro con l'esito e il tasto Annulla
+  var cards=tkCmpRows(t,tkIt(t,sel.z,sel.k),tkIt(t,z,k)),sn=mState(),sg=mSig(t); UI.mprv=null; fTap(z,k);
+  if(mSig(myT(UI.M))!==sg) UI.mlast={sn:sn,html:cards,sig:mSig(myT(UI.M))};
+  renderMatch(); }
 // ---- schermata Tattiche: giocatori scelti (slot 1 e 2) a sinistra del campo, panchina a carte ----
 var TK_ST=[["ATT","at"],["DIF","df"],["TEC","te"],["FIS","fi"]];
 function tkIt(t,z,k){ if(z==="b"){ var b=G.players[k]; return b?{z:z,k:k,p:b,vac:false,role:null,ov:Math.round(b.ovr)}:null; }
@@ -3485,8 +3499,7 @@ function tkRect(cls,tag,it,ov,dlt,ref,t){ var p=it.p,real=p&&!(it.z==="f"&&it.va
   nm=real?esc(p.n)+(t.yel[p.id]?' 🟨':'')+(t.inj[p.id]?' <span class="ko">✚</span>':'')+abI(p):'Posizione vuota',
   ss=TK_ST.map(function(x){ var v=real?p[x[1]]:"–",c=""; if(real&&ref){ var r=ref[x[1]]; c=v>r?"g":v<r?"b":""; } return '<div class="'+c+'"><small>'+x[0]+'</small>'+v+'</div>'; }).join("");
   return '<div class="tkr '+cls+'"><div class="tkrt"><b>'+tag+'</b>'+roles.map(function(r){ return '<em>'+r+'</em>'; }).join("")+'<span class="tkrv'+(ov!=null?' '+ovCls(ov):"")+'">'+(ov!=null?ov+(dlt!=null?tkDl(dlt):""):"–")+'</span></div><div class="tkrn">'+nm+'</div><div class="tkrs">'+ss+'</div></div>'; }
-function tkCmp(t){ var sel=UI.msel,prv=sel?UI.mprv:null,A=sel?tkIt(t,sel.z,sel.k):null,B=prv?tkIt(t,prv.z,prv.k):null,
-  ph=function(n){ return '<div class="tkr ph"><span>SLOT '+n+'</span></div>'; },r1,r2;
+function tkCmpRows(t,A,B){ var ph=function(n){ return '<div class="tkr ph"><span>SLOT '+n+'</span></div>'; },r1,r2;
   if(!A){ r1=ph(1); r2=ph(2); }
   else if(!B){ r1=tkRect("s",A.z==="b"?"PANCHINA":(A.vac?"VUOTA":"CAMPO"),A,A.ov,null,null,t); r2=ph(2); }
   else if(A.z!==B.z){ var o=A.z==="f"?A:B,n=A.z==="f"?B:A,nov=Math.round(effOvr(n.p,o.role)),
@@ -3496,7 +3509,11 @@ function tkCmp(t){ var sel=UI.msel,prv=sel?UI.mprv:null,A=sel?tkIt(t,sel.z,sel.k
     r1=A===X?rx:ry; r2=A===X?ry:rx; }
   else { var an=Math.round(effOvr(A.p,B.role)),bn=Math.round(effOvr(B.p,A.role));
     r1=tkRect("o","SPOSTA",A,an,an-A.ov,B.p,t); r2=tkRect("i","CON",B,bn,bn-B.ov,A.p,t); }
-  return '<div class="tkcmp">'+r1+r2+'<div class="tkb"><span class="tkbn'+(A?'':' off')+'" onclick="fCancel()">Annulla</span><span class="tkbo'+(B?'':' off')+'" onclick="fConfirm()">Conferma</span></div></div>'; }
+  return r1+r2; }
+function tkCmp(t){ var sel=UI.msel,A=sel?tkIt(t,sel.z,sel.k):null,L=UI.mlast;
+  if(L&&(sel||L.sig!==mSig(t))){ UI.mlast=L=null; }
+  var btn=L?'<span class="tkbn" onclick="mLastUndo()">↩ Annulla</span>':'<span class="tkbn'+(A?'':' off')+'" onclick="fCancel()">Annulla</span>';
+  return '<div class="tkcmp">'+(L?L.html:tkCmpRows(t,A,null))+'<div class="tkb">'+btn+'</div></div>'; }
 function tkField(M,t){ var sel=UI.msel,prv=sel?UI.mprv:null,
   rows=(FORMS[t.form]||[]).map(function(r){return r.length;}),R=rows.length,idx=0,pos=[],sl=t.slots;
   rows.forEach(function(n,r){ for(var q=0;q<n;q++) pos[idx++]=[(q+1)/(n+1)*100,R>1?88-r*(75/(R-1)):50]; });
@@ -3530,7 +3547,7 @@ function tkBench(t){ var sel=UI.msel,prv=sel?UI.mprv:null,selF=sel&&sel.z==="f",
   ben.forEach(function(p){ var ok=avail(p)&&!t.inj[p.id],isSel=(sel&&sel.z==="b"&&sel.k===p.id)||(prv&&prv.z==="b"&&prv.k===p.id),dim=!ok||(selF&&(aVac||t.subs>=3)),
       val=(selF&&!aVac&&ok&&t.subs<3&&!isSel)?Math.round(effOvr(p,aRole)):Math.round(p.ovr);
     h+='<div class="tkgc'+(isSel?" sel":"")+(dim?" dim":"")+'" onclick="fPick(\'b\',\''+p.id+'\')"><i class="cd c'+(p.cond>=4?'g':p.cond>=3?'y':'r')+' tkcd"></i><span class="tkga">'+(ok?abI(p).replace(/^ /,""):'<span class="ko">'+(p.inj>0||t.inj[p.id]?"✚":"⛔")+'</span>')+'</span>'+(kit?'<img src="'+kit+'" alt="">':'<span class="tkgk">'+p.p+'</span>')+'<div class="tkgn">'+esc(thn(p.n))+'</div><div class="tkgr2">'+p.p+(p.p2?' · '+p.p2:"")+'</div><div class="tkgo '+ovCls(val)+'">'+val+'</div></div>'; });
-  h+='<div class="tkgc tkgu"><img class="tkgi" src="'+EVICO.S+'" alt=""><div class="tkgb'+(t.subs>=3?' z':'')+'">'+(3-t.subs)+'</div><small>cambi rimasti</small>'+(mDiff().length?'<span class="tkud" onclick="event.stopPropagation();mUndo()">↺ Annulla cambi</span>':"")+'</div></div>';
+  h+='<div class="tkgc tkgu"><img class="tkgi" src="'+EVICO.S+'" alt=""><div class="tkgb'+(t.subs>=3?' z':'')+'">'+(3-t.subs)+'</div><small>cambi rimasti</small>'+(mDiff().length?'<span class="tkud" role="button" aria-label="Annulla cambi" onclick="event.stopPropagation();mUndo()"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span>':"")+'</div></div>';
   return h; }
 function tkFit(){ [].forEach.call(document.querySelectorAll("#matchin .tkrn,#matchin .tkgn"),function(e){ e.style.fontSize=""; e.style.whiteSpace=""; e.style.lineHeight=""; var f=parseFloat(getComputedStyle(e).fontSize); while(e.scrollWidth>e.clientWidth+.5&&f>8.5){ f-=.5; e.style.fontSize=f+"px"; }
     if(e.scrollWidth>e.clientWidth+.5&&e.className==="tkgn"){ e.style.whiteSpace="normal"; e.style.fontSize="9px"; e.style.lineHeight="1.05"; } }); }
