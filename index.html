@@ -1951,7 +1951,9 @@ function ratings(t,opp){
   else if(sp==="Contropiede"){ a*=F.co.a*bonus(en.att,"at"); m*=F.co.m; d*=F.co.d; if(od==="Pressing alto") a*=F.co.vsPA; else if(od==="Blocco basso") a*=F.co.vsBB; }
   else { a*=F.gd.a*bonus(en.att,"fi"); m*=F.gd.m; d*=F.gd.d; if(od==="Pressing alto") a*=F.gd.vsPA; else if(od==="Blocco basso") a*=F.gd.vsBB; }
   if(t.fire) a*=1.02; if(t.iron) d*=1.02;
-  return {a:a,d:d,m:m}; }
+  return {a:Math.max(a,R_MIN),d:Math.max(d,R_MIN),m:Math.max(m,R_MIN)}; } // minimo: una formazione tutta fuori ruolo puo' dare rating negativi (log di un negativo = NaN: 0 tiri, xG NaN). Le squadre normali stanno tra ~74 e ~122, il minimo non le tocca
+var R_MIN=10, R_LOW=50; // R_LOW: soglia sotto cui una squadra e' nel caos (i club veri stanno sopra 74, anche con due uomini in meno restano sopra)
+function collapse(ownA,oppD){ return Math.pow(Math.min(1,ownA/R_LOW),2)*Math.pow(Math.max(1,R_LOW/oppD),1.5); }
 // effetti degli stili (moltiplicatori su attacco a, centrocampo m, difesa d) e ritmo (tp): tarati con simulazione 9x9
 var SFX={bb:{a:.977,m:.985,d:1.015,tp:.98},pa:{a:1.0185,m:1.015,d:.9875,tp:1.025},
   po:{a:1.034,m:1.015,d:.99,tp:.99,vsPA:.985,vsBB:.99,vsBBm:1.01},co:{a:.995,m:.985,d:1,tp:1.01,vsPA:1.02,vsBB:.985},gd:{a:1.002,m:.975,d:.995,tp:1,vsPA:1.015,vsBB:.99}};
@@ -2000,6 +2002,7 @@ function playSegment(M){
     var c=rh.m/(rh.m+ra.m), pace=(tempoOf(M.h.tac)+tempoOf(M.a.tac))/2;
     var lh=BASE_L*(len/90)*ampPow(rh.a/ra.d*nrm)*Math.pow(2*c,.6)*hf*M.fh*pace;
     var la=BASE_L*(len/90)*ampPow(ra.a/rh.d*nrm)*Math.pow(2*(1-c),.6)*af*M.fa*pace;
+    lh*=collapse(rh.a,ra.d); la*=collapse(ra.a,rh.d); // squadra nel caos (rating sotto R_LOW, solo formazioni assurde): chi ha attacco nullo non segna, chi ha difesa nulla ne prende a raffica
     if(gkOut(M.a)) lh*=GK_OUT_K; if(gkOut(M.h)) la*=GK_OUT_K; // giocatore di movimento in porta: ecatombe
     var dd=M.gh-M.ga; if(dd){ var ad=Math.min(Math.abs(dd),2), kL=ad===1?(si>=3?SCF.e1:SCF.l1):SCF.l2, kT=ad===1?(si>=3?SCF.f1:SCF.t1):SCF.t2; if(dd>0){ lh*=kL; la*=kT; } else { la*=kL; lh*=kT; } } // effetto punteggio: chi e' in vantaggio gestisce, chi e' sotto spinge
     lh=softCap(lh); la=softCap(la);
