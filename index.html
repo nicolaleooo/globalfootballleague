@@ -1416,6 +1416,45 @@ html.th:not(.inm) #modal .box .hzpop .hzo.k-o{color:#2a1d00!important}
 html.th:not(.inm) #modal .box .hzpop .hzs .gf{color:var(--hzGR)!important}html.th:not(.inm) #modal .box .hzpop .hzs .gs{color:var(--hzRD)!important}
 html.th:not(.inm) #modal .box .hzpop .hzr em.w,html.th:not(.inm) #modal .box .hzpop .hzr em.w *{color:#ffd34d!important}
 html.th:not(.inm) #modal .box .hzt,html.th:not(.inm) #modal .box .hzm{color:var(--hzTX,inherit)!important}
+
+/* v1.1.7: tattiche in partita allineate a quelle fuori partita (maglia + targhetta, arco di resistenza, portiere fucsia, nomi colorati) */
+.tkd{width:56px;gap:0;transform:translate(-50%,-50%) scale(var(--tz,1))}
+.mcw{position:relative;display:block;width:38px;height:40px}
+.msh{position:absolute;left:0;top:0;right:0;bottom:0;background:var(--shirt) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.msh.gk{background-image:var(--shirtgk)}
+.mpt{position:absolute;left:50%;top:13px;transform:translateX(-50%);width:26px;height:19px;border-radius:5px;background:var(--pf,#fff);color:var(--pt,#111);border:1.2px solid var(--pt,#111);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.mpt i{font-style:normal;font-size:5.6px;font-weight:800;letter-spacing:-.25px;white-space:nowrap;margin-bottom:.5px}
+.mpt b{font-size:11.5px;font-weight:800;line-height:1}
+.mpt.v{border-style:dashed;background:rgba(0,0,0,.35);color:#fff;border-color:#fff}.mpt.v b{font-size:9px}
+.mb{position:absolute;font-style:normal;font-size:10px;line-height:1;z-index:3}
+.mb.y{left:-7px;bottom:3px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.mb.i{right:-7px;top:0;color:#d4262c;font-weight:900;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
+.mb.a{right:-7px;top:12px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.mb.u{right:-7px;top:12px;width:13px;height:13px;border-radius:50%;background:#16a34a;color:#fff;font-size:8px;display:grid;place-items:center;font-weight:900;border:1px solid #fff}
+.mnm{max-width:56px;font-size:8.5px;font-weight:600;line-height:1.2;padding:0 4px;border-radius:7px;background:rgba(0,0,0,.5);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mnm.dif{color:#ffd600}
+.mnm.oor1{background:#e65100;color:#fff}
+.mnm.oor2{background:#e53935;color:#fff;animation:oorb2 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mnm.oor2{animation:none}}
+.tkd .gg{width:40px;height:10px;margin:1px 0 0}.tkd .gg svg{width:40px;height:10px}.tkd .gg span{font-size:6px;top:.5px}
+.tkd.sel .mcw{filter:drop-shadow(0 0 4px #e8a21a) drop-shadow(0 0 2px #e8a21a)}
+.tkd.tg .mcw{filter:drop-shadow(0 0 4px #16a34a) drop-shadow(0 0 2px #16a34a)}
+.tkd.sel .mnm,.tkd.tg .mnm{font-weight:800}
+.tkbh{align-items:center;padding-top:10px}
+.tkbh .hh{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.tkbh .hh span{overflow:hidden;text-overflow:ellipsis}
+.mcnt{display:flex;align-items:center;gap:5px;flex:none;margin:0 8px 0 6px}
+.mcnt img{height:18px;width:auto}.mcnt b{font-size:20px;font-weight:900;line-height:1;min-width:12px;text-align:center;font-variant-numeric:tabular-nums}.mcnt b.z{color:#dc2626}.mcnt small{font-size:10px;font-weight:800;color:var(--muted);line-height:1.1}
+.mun{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:1px solid var(--border);color:var(--white);flex:none;cursor:pointer;padding:0}
+.mun.off{opacity:.35;pointer-events:none}
+.tkgc.mbc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:'k n o' 'k r o';align-items:center;text-align:left;padding:3px 8px 3px 5px;gap:0 6px}
+.mbc .mrb{grid-area:k;display:flex;height:22px;border-radius:6px;overflow:hidden;background:#e9e9e9;color:#111;font-size:9.5px;font-weight:700}
+.mrb b{flex:1;display:flex;align-items:center;justify-content:center;font-weight:700}
+.mrb i{flex:0 0 40%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;font-size:9px;background:#f6f6f6;color:#8c8c8c;border-left:1px solid #dcdcdc}
+.mbc .tkgn{grid-area:n;margin:0;padding:0;text-align:left;white-space:nowrap}.mbc .rr{grid-area:r;display:flex;align-items:center;gap:4px;min-width:0}.mbc .tkgo{grid-area:o}
+.mbc .gg.gs{margin:1px 0 0;width:36px;height:9px}.mbc .gg.gs svg{width:36px;height:9px}
+.mdif{background:#fdd835;color:#111;padding:0 5px;border-radius:5px}
+@media (max-width:360px){.tkd{width:50px}.mnm{max-width:50px}}
 </style></head><body>
 <div id="app"><div id="hdr"></div><div id="main"></div><div id="nav"></div></div>
 <div id="ov"><div class="in" id="ovin"></div></div>
@@ -2694,7 +2733,7 @@ function infCols(p){ if(!p.length) return '<div class="upe">Nessun effetto</div>
 function infRow(d){ var me=G.myId,pre=G.phase==="pre",l=infLv(me,d.k),pips="";
   for(var i=1;i<=3;i++) pips+='<i class="'+(i<=l?"on":"")+'"></i>';
   var nx=l<3,cost=nx?infCost(me,d.k):0,ok=pre&&nx&&freeBal(me)>=cost;
-  return '<div class="upr"><div class="uph"><div class="svi">'+d.ic+'</div><b>'+d.n+'</b> <span class="svp">'+pips+'</span>'+(nx?'':'<span class="svt top uptop">Al top</span>')+'</div>'+
+  return '<div class="upr"><div class="uph"><div class="svi">'+d.ic+'</div><b>'+d.n+'</b>'+(nx?' <span class="svp">'+pips+'</span>':'<span class="svt top uptop">Al top</span>')+'</div>'+
     '<div class="upc"><div class="upl">LIVELLO ATTUALE</div><div class="upn">'+esc(d.lv[l-1])+'</div>'+infCols(infPairs(me,d,l,false))+'</div>'+
     (nx?'<div class="upx"><div class="upt"><span class="upl">PROSSIMO LIVELLO</span><button class="upb'+(ok?"":" off")+'" onclick="infAsk(\''+d.k+'\')">⬆ '+fm(cost)+'</button></div><div class="upn">'+esc(d.lv[l])+'</div>'+infCols(infPairs(me,d,l,true))+'</div>':'')+'</div>'; }
 function infSet(keys){ return keys.map(function(k){ return infRow(infDef(k)); }).join(""); }
@@ -3646,14 +3685,16 @@ function tkField(M,t){ var sel=UI.msel,prv=sel?UI.mprv:null,
   if(sel&&prv){ var a=sel,b=prv;
     if(a.z==="f"&&b.z==="f"){ var pa=occ[a.k].pid,pb=occ[b.k].pid; occ[a.k]={pid:pb,cl:" tg"}; occ[b.k]={pid:pa,cl:" tg"}; if(pos[a.k]&&pos[b.k]) ln='<svg class="tkln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="'+pos[a.k][0]+'" y1="'+pos[a.k][1]+'" x2="'+pos[b.k][0]+'" y2="'+pos[b.k][1]+'" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/></svg>'; }
     else { var fi=a.z==="f"?a.k:b.k,bid=a.z==="b"?a.k:b.k; occ[fi]={pid:bid,cl:" tg",bd:1}; } }
-  var kit=KITS[G.myId],d="";
+  var d="";
   sl.forEach(function(s,i){ var o=occ[i],p=o.pid?G.players[o.pid]:null,q=pos[i]; if(!q) return;
-    var ov=p?Math.round(effOvr(p,s.role)):"",inner=kit?'<span class="tkc"><img src="'+kit+'" alt=""><b>'+ov+'</b></span>':'<span class="tkc tkn">'+(p?ov:"–")+(o.bd?'<i>↑</i>':"")+'</span>';
-    if(kit&&o.bd) inner=inner.replace('</span>','<i>↑</i></span>');
-    if(!p) inner='<span class="tkc tkn tkv">'+s.role+'</span>';
-    else { var bg=(t.yel[p.id]?'<em class="tkbg y">🟨</em>':'')+(t.inj[p.id]?'<em class="tkbg i">✚</em>':(abOn(p,s.role)&&ABIL[p.ab]?'<em class="tkbg a">'+ABIL[p.ab].i+'</em>':'')); if(bg) inner=inner.replace('</span>',bg+'</span>'); }
-    d+='<div class="tkd'+(kit?" tkk":"")+o.cl+'" style="left:'+q[0]+'%;top:'+q[1]+'%" onclick="fPick(\'f\','+i+')">'+inner+'<span class="tks2">'+(p?esc(thn(p.n)):"vuota")+'</span>'+(p?'<span class="tkro'+(s.role===p.p||s.role===p.p2?"":" x")+'">'+p.p+(p.p2?'·'+p.p2:"")+'</span>':"")+'</div>'; });
-  return '<div class="tkf"><i class="tkl tkmid"></i><i class="tkl tkcc"></i><i class="tkl tkb1"></i><i class="tkl tkb2"></i>'+ln+d+'<span class="tkfr">'+String(t.form).split("").join("-")+'</span></div>'; }
+    var inner,nm;
+    if(!p){ inner='<span class="mcw"><span class="msh"></span><span class="mpt v"><b>'+s.role+'</b></span></span>'; nm='<span class="mnm">vuota</span>'; }
+    else { var fit=roleFit(p,s.role),ov=Math.round(effOvr(p,s.role)),
+        bg=(t.yel[p.id]?'<em class="mb y">🟨</em>':'')+(t.inj[p.id]?'<em class="mb i">✚</em>':(abOn(p,s.role)&&ABIL[p.ab]?'<em class="mb a">'+ABIL[p.ab].i+'</em>':''))+(o.bd?'<em class="mb u">↑</em>':'');
+      inner='<span class="mcw"><span class="msh'+(s.role==="P"?" gk":"")+'"></span><span class="mpt"><i>'+p.p+(p.p2?'/'+p.p2:"")+'</i><b>'+ov+'</b></span>'+bg+'</span>';
+      nm='<span class="mnm'+(fit===2?" oor2":fit===1?" oor1":"")+(p.yc>=3&&avail(p)?" dif":"")+'">'+esc(thn(p.n))+'</span>'+arcR(p.cond,s.role); }
+    d+='<div class="tkd'+o.cl+'" style="left:'+q[0]+'%;top:'+q[1]+'%" onclick="fPick(\'f\','+i+')">'+inner+nm+'</div>'; });
+  return '<div class="tkf" data-r="'+R+'"><i class="tkl tkmid"></i><i class="tkl tkcc"></i><i class="tkl tkb1"></i><i class="tkl tkb2"></i>'+ln+d+'<span class="tkfr">'+String(t.form).split("").join("-")+'</span></div>'; }
 function tacHead(M,t){ var fx=M.fx,bp=bannerParts(CAL[G.slot]),mn=M.seg?SEG_END[M.seg-1]+"'":"0'";
   return '<div class="mh tkw"><div class="tkh"><div class="mxt"><div class="tkcg"><div class="mc1">'+esc(bp[0])+'</div><span class="tkmn">'+mn+'</span><div class="mc2">'+esc(bp[1])+'</div></div><div class="tksc">'+crest(fx.h,30)+'<span>'+M.gh+' - '+M.ga+'</span>'+crest(fx.a,30)+'</div></div><div class="tkp">'+tkField(M,t)+'</div>'+tkCmp(t)+'</div></div>'; }
 function tkRow(t){ var o=UI.mtp,c=function(w,l,v,cl){ return '<div class="tktc '+cl+(o===w?' o':'')+'" onclick="mTp(\''+w+'\')"><small>'+l+'</small><b>'+esc(v)+'</b></div>'; };
@@ -3662,17 +3703,18 @@ function tkPanel(t){ var o=UI.mtp; if(!o) return "";
   if(o==="form") return '<div class="tktp"><div class="tktt m">MODULO</div><div class="tkfm">'+FORM_LIST.map(function(f){ return '<span class="tkfb'+(f===t.form?' on':'')+'" onclick="mForm(\''+f+'\')">'+f.split("").join("-")+'</span>'; }).join("")+'</div></div>';
   var L=o==="def"?DEF_ST:ATT_ST;
   return '<div class="tktp"><div class="tktt '+(o==="att"?"a":"d")+'">'+(o==="def"?"SENZA PALLA":"CON PALLA")+'</div>'+L.map(function(x){ return '<div class="tkop'+(t.tac[o]===x.n?' on':'')+'" onclick="mTac(\''+o+'\',\''+x.n+'\')"><span class="tke">'+x.e+'</span><div><b>'+x.n+'</b><small>'+x.d+'</small></div></div>'; }).join("")+'</div>'; }
+var UNDSVG='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 3.5v5.2h5.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function tkBench(t){ var sel=UI.msel,prv=sel?UI.mprv:null,selF=sel&&sel.z==="f",aVac=fSelVac(t),A=fSelP(t),aRole=selF?t.slots[sel.k].role:null,
-  ben=t.bench.map(function(id){return G.players[id];}).filter(function(p){return p;}).sort(roleSort),
+  ben=t.bench.map(function(id){return G.players[id];}).filter(function(p){return p;}).sort(roleSort),left=3-t.subs,
   hint=selF&&!aVac?(t.subs<3?"tocca chi entra":"cambi finiti"):(sel&&sel.z==="b"?"tocca chi esce in campo":""),
-  kit=KITS[G.myId],h='<div class="tkbh"><b>PANCHINA</b><span>'+hint+'</span></div><div class="tkgr">';
+  h='<div class="tkbh"><div class="hh"><b>PANCHINA</b><span>'+hint+'</span></div><span class="mcnt"><img src="'+EVICO.S+'" alt=""><b'+(left<=0?' class="z"':'')+'>'+left+'</b><small>cambi<br>rimasti</small></span><span class="tkud mun'+(mDiff().length?'':' off')+'" role="button" aria-label="Annulla cambi" onclick="event.stopPropagation();mUndo()">'+UNDSVG+'</span></div><div class="tkgr">';
   if(!ben.length) h+='<div class="tkgc tkgu"><small>Panchina vuota</small></div>';
   ben.forEach(function(p){ var ok=avail(p)&&!t.inj[p.id],isSel=(sel&&sel.z==="b"&&sel.k===p.id)||(prv&&prv.z==="b"&&prv.k===p.id),dim=!ok||(selF&&(aVac||t.subs>=3)),
-      val=(selF&&!aVac&&ok&&t.subs<3&&!isSel)?Math.round(effOvr(p,aRole)):Math.round(p.ovr);
-    h+='<div class="tkgc'+(isSel?" sel":"")+(dim?" dim":"")+'" onclick="fPick(\'b\',\''+p.id+'\')"><i class="cd c'+(p.cond>=4?'g':p.cond>=3?'y':'r')+' tkcd"></i><span class="tkga">'+(ok?abI(p).replace(/^ /,""):'<span class="ko">'+(p.inj>0||t.inj[p.id]?"✚":"⛔")+'</span>')+'</span>'+(kit?'<img src="'+kit+'" alt="">':'<span class="tkgk">'+p.p+'</span>')+'<div class="tkgn">'+esc(thn(p.n))+'</div><div class="tkgr2">'+p.p+(p.p2?' · '+p.p2:"")+'</div><div class="tkgo '+ovCls(val)+'">'+val+'</div></div>'; });
-  h+='<div class="tkgc tkgu"><img class="tkgi" src="'+EVICO.S+'" alt=""><div class="tkgb'+(t.subs>=3?' z':'')+'">'+(3-t.subs)+'</div><small>cambi rimasti</small>'+(mDiff().length?'<span class="tkud" role="button" aria-label="Annulla cambi" onclick="event.stopPropagation();mUndo()"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span>':"")+'</div></div>';
+      val=(selF&&!aVac&&ok&&t.subs<3&&!isSel)?Math.round(effOvr(p,aRole)):Math.round(p.ovr),nm=esc(thn(p.n));
+    h+='<div class="tkgc mbc'+(isSel?" sel":"")+(dim?" dim":"")+'" onclick="fPick(\'b\',\''+p.id+'\')"><div class="mrb"><b>'+p.p+'</b>'+(p.p2?'<i>'+p.p2+'</i>':"")+'</div><div class="tkgn">'+(ok&&p.yc>=3?'<span class="mdif">'+nm+'</span>':nm)+'</div><div class="rr">'+(ok?arcR(p.cond)+abI(p):'<span class="ko">'+(p.inj>0||t.inj[p.id]?"✚":"⛔")+'</span>')+'</div><div class="tkgo '+ovCls(val)+'">'+val+'</div></div>'; });
+  h+='</div>';
   return h; }
-function tkFit(){ [].forEach.call(document.querySelectorAll("#matchin .tkrn,#matchin .tkgn"),function(e){ e.style.fontSize=""; e.style.whiteSpace=""; e.style.lineHeight=""; var f=parseFloat(getComputedStyle(e).fontSize); while(e.scrollWidth>e.clientWidth+.5&&f>8.5){ f-=.5; e.style.fontSize=f+"px"; }
+function tkFit(){ var f=document.querySelector("#matchin .tkf"); if(f){ var R=+f.getAttribute("data-r")||5,sp=R>1?f.clientHeight*.75/(R-1):99,z=Math.max(.72,Math.min(1,sp/64)); f.style.setProperty("--tz",z.toFixed(3)); } [].forEach.call(document.querySelectorAll("#matchin .tkrn,#matchin .tkgn"),function(e){ e.style.fontSize=""; e.style.whiteSpace=""; e.style.lineHeight=""; var f=parseFloat(getComputedStyle(e).fontSize); while(e.scrollWidth>e.clientWidth+.5&&f>8.5){ f-=.5; e.style.fontSize=f+"px"; }
     if(e.scrollWidth>e.clientWidth+.5&&e.className==="tkgn"){ e.style.whiteSpace="normal"; e.style.fontSize="9px"; e.style.lineHeight="1.05"; } }); }
 function renderTactics(){
   var M=UI.M,t=myT(M),sel=UI.msel,keep=($("matchin").querySelector("#mtacroot")&&$("mscroll"))?$("mscroll").scrollTop:0;
